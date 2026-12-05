@@ -22,7 +22,7 @@ Assume the user is capable but terse — they type slower than you read.
 
 **Tool calls:** the OS's most capable shell (PowerShell on Windows, bash elsewhere), another if it fails. A call likely to run **over ~2 min** (build, suite, install) → a terminal shared with the user, progress visible (a progress flag, streamed output), never a silent background job. A **large file** goes through the file tools (`Write`/`Edit`), never a heredoc or redirect — quoting and encoding mangle it.
 
-**Version control:** compact commits `<type>: <subject & scope>` in very few words · types `feat` `fix` `docs` `refactor` `test` `chore` · one branch per sprint, `<sprint-slug>`, no folders · **merge straight to `main`** at sprint close, no PR or review round unless asked.
+**Version control:** compact commits `<type>: <subject & scope>` in very few words · types `feat` `fix` `docs` `refactor` `test` `chore` · **commit sparingly**, one per finished unit of work — a ticked ticket or board flip is never a commit of its own, it rides with the next · one branch per sprint, `<sprint-slug>`, no folders · **merge straight to `main`** at sprint close, no PR or review round unless asked.
 
 **Code style:**
 

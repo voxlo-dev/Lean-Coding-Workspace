@@ -16,8 +16,8 @@ Pair work: the user steers every step from the diff. No spec, no package dispatc
    - **The user adjusts** — by request or by editing the code themselves. Re-read every file they touched before your next edit; their edits are the standard for style and naming, never reverted. Revise, hand over again, until they OK the step.
    - **OK → commit the step**, so the next step's diff starts clean and shows only what is new. A plan that proves wrong is revised in the chat, said out loud.
 5. **Test, if the project has a test setup — autonomously**, no hand-over, no review: find an existing test covering the change, else write one or extend the closest, run the full suite, loop to green, commit. A fix that changes reviewed code → name it in the hand-back. **e2e** where the change touches a flow in `test/e2e/FLOWS.md` or the user asks → invoke `e2e`: existing automation inline first, what it can't settle to the **`e2e-runner` agent**. No test setup → the step reviews were the verification; say so.
-6. **Docs** — invoke `maintain-docs` in **per-run mode**, then commit. **Changed behaviour without a spec?** One line into the sprint file's **Behaviour context** — `close-sprint` folds that into `docs/behaviour.md`.
+6. **Docs** — invoke `maintain-docs` in **per-run mode**. **Changed behaviour without a spec?** One line into the sprint file's **Behaviour context** — `close-sprint` folds that into `docs/behaviour.md`.
 7. **Memory** — invoke `maintain-memory`; the review rounds show the user's preferences — the ones that recur are worth keeping.
-8. **Board, only if a ticket drove this** — flip its status to `to test` (straight to `done` if e2e verified it). Anything left undone becomes a ticket in `backlog/`.
+8. **Board, only if a ticket drove this** — flip its status to `to test` (straight to `done` if e2e verified it). Anything left undone becomes a ticket in `backlog/`. Then **one commit** for docs, memory and board.
 
 **Stuck? Escalate.** On a technical problem, ask the user after ~5 solution attempts (an attempt = a new approach via a tool call). No checkpoint unless the user asks.

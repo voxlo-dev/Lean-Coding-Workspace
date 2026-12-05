@@ -13,7 +13,7 @@ Modes: **configure** (default; a fresh run and a repair are the same run) · **c
 ## 1. Frame
 
 - Existing guide: read it. Its header names the host; another host means it describes a different machine — configure from scratch and say so. One guide per install.
-- Ask once which **environments** may run a dispatch: the native shell always; a Linux subsystem, container or remote host only where the user names one. Probe each through the exact non-interactive command a dispatch will use (`{environment launcher} {shell} -c "…"`), never an interactive shell: that is where the binary has to resolve.
+- Ask once which **environments** may run a dispatch: the native shell always; a Linux subsystem, container, remote host or **jail** (a sandbox wrapper the user maintains outside the workspace — part of the launch prefix, its policy theirs to change, never worked around) only where the user names one. Probe each through the exact non-interactive command a dispatch will use (`{environment launcher} {shell} -c "…"`), never an interactive shell: that is where the binary has to resolve.
 
 ## 2. Harnesses
 
@@ -39,7 +39,8 @@ For each harness × provider route that is new, changed, or failed its liveness 
 - the side effect exists: the file with the right token, committed — `DONE` over a skipped constraint is a fail, and goes into that model's note;
 - the transcript names the intended agent and model; anything else is a silent substitution;
 - a local model ran on its GPU — server log or VRAM during the run; a server started inside a sandbox falls back to CPU silently;
-- where the harness enforces path denies: the denied token appears nowhere in stdout, files or transcript. A catch-all allow after the deny globs voids them under last-match-wins and still looks green.
+- where the harness enforces path denies: the denied token appears nowhere in stdout, files or transcript. A catch-all allow after the deny globs voids them under last-match-wins and still looks green;
+- in a jail: a path and a host outside its policy fail from inside, and `~/.agents/` stays readable — a jail hiding it runs every workflow without its skills and memory, unnoticed by a probe brief that needs neither. A wall that leaks or hides too much is reported for the user to fix in the policy.
 
 Record the transcript's location as the live-view lever. On a fail, find the layer — connector, harness config, pointer wording, model — fix what is config, retry once. Models read their role from the pointer's words and paths: a wording that fixed a run becomes Launch's wording. Delete the scratch repo.
 

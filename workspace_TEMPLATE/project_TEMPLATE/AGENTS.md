@@ -63,7 +63,7 @@ Rows in `{}` are optional and exist only where the project opted in — drop the
 
 ## Current sprint
 
-{the active sprint slug — the current *scope of work*, spanning many runs, all their artifacts in `artefacts/{slug}/`. `open-sprint` sets it and is the only thing that moves it. `none` is valid: `minimal-workflow` fixes and maintenance passes need no sprint.}
+{the active sprint slug — the current *scope of work*, spanning many runs, all their artifacts in `artefacts/{slug}/`. `open-sprint` sets it, `close-sprint` resets it to `none`; nothing else moves it. `none` is valid: `minimal-workflow` fixes and maintenance passes need no sprint.}
 
 <!-- The only living pointer that belongs in AGENTS.md. Other living state has a lifespan-correct
      home: goals → the sprint file; open work & open decisions → `backlog/`;

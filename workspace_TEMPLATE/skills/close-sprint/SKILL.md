@@ -55,7 +55,7 @@ Invoke **`maintain-docs` in sprint-close mode**: `docs/behaviour.md` first — f
 
 ## 5. Integrate
 
-**Per the project's Version Control rules** (`AGENTS.md`). **Solo default: merge the sprint branch straight into `main`** and say so — no PR, no approval round. Where the rules prescribe the PR flow, open the PR and summarise the sprint in its body.
+Set `AGENTS.md` → **Current sprint** to `none`, committed with the close. Then **per the project's Version Control rules** (`AGENTS.md`). **Solo default: merge the sprint branch straight into `main`** and say so — no PR, no approval round. Where the rules prescribe the PR flow, open the PR and summarise the sprint in its body.
 
 The frozen sprint folder *is* the record of what shipped — no separate summary doc. `release` composes the changelog from it when the version is cut.
 
@@ -69,5 +69,5 @@ Only where the project publishes. Does this sprint complete a **version's** wort
 
 - **The sprint file freezes here** — frame, board *and* `sprint-decisions.md`. Together they are the sprint's archive, and every board line reads `done` (step 1).
 - Produces: the all-done board, the carried-over backlog lines, the dissolved ticket files, any missing entries in `sprint-decisions.md` + `docs/decisions.md`, the batched docs pass, the review findings (if run), the merge/PR to `main`.
-- Then → **`open-sprint`** for the next one, in a fresh chat but with no `checkpoint` — the close leaves the repo clean, and **`release`** where step 6 said yes. If the user is done for now, leave **Current sprint** as it is; `open-sprint` moves the pointer.
+- Then → **`open-sprint`** for the next one, in a fresh chat but with no `checkpoint` — the close leaves the repo clean, and **`release`** where step 6 said yes.
 - Plans, specs, docs and product code belong to `open-sprint`, `spec-design`, `maintain-docs` and the build workflows.

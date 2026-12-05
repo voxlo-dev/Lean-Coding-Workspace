@@ -8,6 +8,5 @@ loop for a `package-worker`, whose definition carries the standing rules and the
   only where those point. Your anchor if you compact.
 - **From earlier reports:** {what this package depends on that the spec doesn't say — a moved
   signature, a deviation, a helper to reuse — else none}
-- **Failing tests to turn green:** {light-tdd only — your slice of package 1's red list; else drop}
 - **Narrowed:** {re-dispatch only — the narrowed brief and the obstacle from the last report; else drop}
 - **Report to:** {out of process only — `report.md` beside this brief; else drop}
