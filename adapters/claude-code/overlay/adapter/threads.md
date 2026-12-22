@@ -1,7 +1,7 @@
 # Threads
 
 How this harness starts a thread: a session of its own the user works in, reporting back here.
-Read by `open-sprint` step 4. Only the desktop app has the tool — absent from this session → no threads.
+Read by `sprint` → Open. Only the desktop app has the tool — absent from this session → no threads.
 
 - **Start:** `start_session` (load it via `ToolSearch` when deferred) · `initiation: user_asked` ·
   `context: fresh` · `use_worktree: false` · `wake_when_done: true` · `title` · `prompt` = the

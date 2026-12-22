@@ -4,9 +4,7 @@ Date: {YYYY-MM-DD} · Status: {draft | approved | done} · Tickets: {`T-NNN`, �
 
 Feature spec for `dynamic-workflow` — the *Pflichtenheft*, written by `spec-design`
 (template: `~/.agents/skills/spec-design/templates/SPEC_TEMPLATE.md`).
-**A throwaway artifact**, live for its sprint: later specs read its Behaviour delta as current
-truth, and at sprint close it graduates — behaviour → `behaviour.md`, structure →
-`architecture.md`, decisions → `decisions.md`. Keep it lean and implementation-facing.
+**A throwaway artifact**: the docs step moves what holds into `docs/`. Keep it lean and implementation-facing.
 
 ## Goal / problem
 
@@ -20,15 +18,12 @@ truth, and at sprint close it graduates — behaviour → `behaviour.md`, struct
 ## Approach
 
 {the chosen approach in a few sentences, including how components wire together for the main
-path; link to `docs/architecture.md` if relevant.}
+path; link the module doc if relevant.}
 
 ## Behaviour delta
 
-{the product-semantic change this spec introduces — the rules / invariants / interaction
-contracts it adds or alters against the sprint file's **Behaviour context**. The spec's core
-and the sprint's current truth until `close-sprint` folds it into `docs/behaviour.md`; the
-acceptance criteria below are its testable form. Keep it wherever the project has a
-`behaviour.md`.}
+{the rules, invariants and interaction contracts this spec adds or alters; the acceptance criteria
+below are their testable form, the docs step writes them into the module doc.}
 
 ## Components
 
@@ -47,7 +42,7 @@ Decided by `spec-design`; the pipeline follows it without re-deciding.
 - **Test scope:** {which modules / components the tests must cover — not concrete tests}
 - **Smoke script:** {if smoke — path of the committed smoke script the package writes & the happy path it covers, e.g. `test/smoke/{feature}.*`; else —}
 - **Delegation:** {inline | delegated}
-- **e2e test case:** {if e2e, link the handoff file `artefacts/{sprint}/e2e_{feature}.md`}
+- **e2e test case:** {if e2e, link the handoff file `agent-artifacts/{sprint}/e2e_{feature}.md`}
 
 ## Implement packages
 
@@ -65,7 +60,5 @@ above should map to a check. Per-package criteria live with their package.
 
 ## Open questions
 
-{unresolved points; remove when none. A real *decision* — an architecture/product choice with
-trade-offs — settled with the user while specifying gets its section in
-`artefacts/{sprint}/sprint-decisions.md` and its `docs/decisions.md` line; one still open becomes a
-`decision` ticket in `backlog/`, linked here.}
+{unresolved points; remove when none. A decision settled while specifying goes to
+`docs/decisions.md`; one still open becomes a `decision` ticket, linked here.}

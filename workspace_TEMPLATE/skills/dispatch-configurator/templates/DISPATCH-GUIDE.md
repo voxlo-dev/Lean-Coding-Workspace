@@ -76,6 +76,19 @@ Notes rank fitness for dispatch, not model quality; a paid key reorders every re
 
 Role → what runs it. A role absent here has no dispatch: run it inline.
 
+### build
+
+| Role | Harness | Model | Fallback |
+| --- | --- | --- | --- |
+| package worker | {harness} | {model} | {model, else inline} |
+| e2e agent | {harness} | {model} | {model, else inline} |
+
+### adversarial-review
+
+| Role | Harness | Model | Fallback |
+| --- | --- | --- | --- |
+| reviewer | {harness} | {a top-class model; another family than the author's only by the user's choice} | {model, else a subagent in the author's harness} |
+
 ### minimal-workflow
 
 | Role | Harness | Model | Fallback |

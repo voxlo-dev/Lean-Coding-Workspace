@@ -39,7 +39,7 @@ Read each selected target's `adapters/{target}/MANIFEST.md` whole: **every harne
 - **On a repair, `-n` is not enough** — a skill whose template version changed keeps the old installed copy. Two kinds of file:
   - **workspace-owned** — `~/.agents/{skills,domains/domain_TEMPLATE,project_TEMPLATE}/`, plus `{home}`'s agents directory and `adapter/`: overwrite from the template or the overlay (`cp -r`, no `-n`) once the diff is shown — a user edit in it → ask first, pointing at the backup; real customisations belong in the workspace repo. Deletions need doing explicitly — a skill or agent renamed, moved or dropped in the template leaves its old copy behind and keeps loading; check for a stale *home* too, not just a stale file. A name `BUNDLES.md` records is step 5's, never stale here.
   - **user-owned** — `~/.agents/memory/`, `~/.agents/DISPATCH-GUIDE.md`, `~/.agents/BUNDLES.md`, the domain *masters* beside their template, `{home}/projects/`, and the target's own configuration files: leave them alone. A master is generated, not templated (`domain-init` rebuilds one on request).
-- **`AGENTS.md` is always a manual merge:** take the template's structural changes (new sections, reworded rules), keep the user-filled ones — **User Info**, **System Info**, custom **RULES**, **Available masters** — the bundle rows are step 5's.
+- **`AGENTS.md` is always a manual merge:** take the template's structural changes (new sections, reworded rules), keep the user-filled ones — **User Info**, **System Info**, custom **RULES**, **Available masters**. Keep one line `- Workspace repo: {workspace}` under **System Info**: `maintain` edits workspace skills there.
 - **Agents install flat** from `workspace_TEMPLATE/agents/` into the manifest's agents directory, whatever the source layout — one harness folds a subfolder into the ID, another keys off `name:`, so a nested copy answers to a different name in each. Where the manifest names a conversion, convert rather than skip and say you did, **reading and writing UTF-8 explicitly** — a default-codepage read turns every `—` into `â€”`. One file per agent ID; nothing else may live there — a stray file is scanned as an agent.
 - New skill *folders* are usually discovered only next session — say so rather than claiming they're live.
 
@@ -59,20 +59,20 @@ That leaves `{home}/adapter/` holding whatever the target needs later, in three 
 | `project/` | copied into a repo root as-is | `project-init` |
 | `project-merge/` | merged into the repo's **Project config** from the manifest | `project-init` |
 | `merge/` | merged into `{home}`'s own config | this skill, below |
-| `threads.md` | read in place | `open-sprint` |
+| `threads.md` | read in place | `sprint` |
 
 A folder absent from a target's overlay means that target lacks that capability; report it as
 missing rather than working around it. A merge keeps keys already present and substitutes any `{x}`. Then finish the two things a copy cannot do:
 
 - **`merge/*`** into `{home}`'s own config — capability entries and the instruction paths it loads.
-- **Point the target at `~/.agents/memory/MEMORY.md`** — an import in its instruction file, or an entry in its config's instructions list. **Never inline a copy**: it is a cache the next memory write strands, so a target with neither lever gets global memory reported as **read-on-demand, not in context** instead (`maintain-memory` owns the rule).
+- **Point the target at `~/.agents/memory/MEMORY.md`** — an import in its instruction file, or an entry in its config's instructions list. **Never inline a copy**: it is a cache the next memory write strands, so a target with neither lever gets global memory reported as **read-on-demand, not in context** instead (`maintain` owns the rule).
 - **Instruction budget** — where the manifest names one, check the installed instruction files against it and raise the limit rather than let the tail vanish silently.
 
 An instruction file already where the shim belongs stays: show it, then add the shim's imports to it or move its rules into `AGENTS.md` — the user's call, never a silent replace.
 
 ## 4. Install the required capabilities
 
-Only the ones not already working, and only where the target can host them. Memory is **native Markdown, no plugin** — step 2 seeded `~/.agents/memory/MEMORY.md` and step 3 pointed the target at it or declared it missing. See `maintain-memory`.
+Only the ones not already working, and only where the target can host them. Memory is **native Markdown, no plugin** — step 2 seeded `~/.agents/memory/MEMORY.md` and step 3 pointed the target at it or declared it missing. See `maintain`.
 
 - **codegraph** — an MCP server, https://github.com/colbymchenry/codegraph. The CLI from its standalone bundle (`install.sh` / `install.ps1`: `~/.codegraph/` plus a link in `~/.local/bin`, no shell-profile edits) — not `npx`, which an nvm-managed Node keeps off a non-login `PATH`. Then register `codegraph serve --mcp` per the manifest's **MCP** row; `codegraph install --print-config {target}` shows the entry without writing. **Never `codegraph install` itself:** beside the entry it writes a per-prompt hook and an instruction block — always-loaded context, step 5's rule. `codegraph upgrade` runs it too, on **every** harness it finds, selected or not, and adds `alwaysLoad` to the entry → snapshot those configs first, then strip hook, block and `alwaysLoad` everywhere again. Telemetry is on by default → ask; `codegraph telemetry off`.
 - **context7** — the `ctx7` CLI with its skill, never the plugin or MCP server: `npx ctx7 setup --cli -y` plus the target's flag (`npx ctx7 setup --help` lists them). Its skill lands in the harness's own skills directory → move it to `~/.agents/skills/`, linked per step 2; a rule file it writes beside it (always loaded) → delete it, the `AGENTS.md` row already says when. Leftover context7 plugin, MCP entry or MCP-flavoured skill (`context7-mcp`) → disable or delete it. Behind a sandbox proxy see the manifest's **Gotchas**.
@@ -88,11 +88,10 @@ Needed by `release` and any project on the PR flow; skip for a user working pure
 Third-party skill sets, peers of the workspace: **no workspace skill ever invokes one**, so any can be dropped. Catalog: `references/bundles.md` beside this skill. The user's pick: `~/.agents/BUNDLES.md`, user-owned — `| id | source | kind | ref | installed |`, no rows = declined.
 
 - **Pick** — manifest missing, or the user asks to change it → one multi-select question from the catalog rows (`id` — *pick when*), "Other" taking any repo URL; write the manifest. Otherwise take it as it stands. **Pinned:** an entry installs at its recorded `ref`; moving it to the source's current HEAD is an update — show the upstream diff since `ref` and install only on the user's OK.
-- **Fetch** the source shallow into scratch and install **only the row's *take***: skill folders flat into `~/.agents/skills/`, linked like step 2's; agents flat per step 2's conversion rules; a `plugin` row through the target's plugin mechanism, reported missing on a target without one. **Never** hooks, commands, rules, plugin manifests, or a skill whose description loads it every session — always-loaded context overrides the workflow gate; the one exception is a `plugin` row whose *take* declares its own, named in the pick question. An "Other" source gets the same filter, its *take* agreed with the user first. **Never run a source's own script** (installer, converter) before showing it to the user and getting their OK.
+- **Fetch** the source shallow into scratch and install **only the row's *take***: skill folders flat into `~/.agents/skills/`, linked like step 2's; agents flat per step 2's conversion rules; a `plugin` row through the target's plugin mechanism, reported missing on a target without one. **Never** hooks, commands, rules, plugin manifests, or a skill whose description claims every session or general development work ("use before any creative work") — it would take the work from `build`. An "Other" source gets the same filter, its *take* agreed with the user first; a workflow the user asks for by URL is theirs to have, once you named that effect. **Never run a source's own script** (installer, converter) before showing it to the user and getting their OK.
 - **Collisions** — a name a workspace skill or agent, another entry or a harness built-in command already holds → ask: skip, or install as `{id}-{name}`. Never overwrite.
 - **Needs** → install with the user's OK; declined → report the entry as installed but inert. Per-project setup stays with the bundle's entry skill, never run here.
-- **Record** the fetched `ref` and every installed name. An entry dropped from the manifest → delete exactly its recorded names, links included.
-- **Gate rows** — each `workflow` entry gets `| {entry} | {pick when} ({id} bundle) |` at the `{bundle workflows}` row of each target's `AGENTS.md`; none → drop that row.
+- **Record** the fetched `ref` and every installed name. An entry dropped from the manifest → delete exactly its recorded names, links included. **An installed entry the catalog doesn't list, or one that steers general work** (superpowers' `brainstorming` and `test-driven-development`) → name it with its effect and offer to remove it; kept → leave it as installed, never update it.
 
 ## 6. Restart — pause
 

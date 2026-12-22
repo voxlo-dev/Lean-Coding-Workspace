@@ -14,9 +14,9 @@ skills, templates. No build, no runtime, no tests, no dependencies. Editing pros
 artifact being authored — it describes how *other* projects are run, and it does not apply here.
 Concretely, in this repo there is:
 
-- no workflow gate, no preflight, no autonomy question — no `/shape`, `/open-sprint`,
-  `/dynamic-workflow`, `spec-design`, `maintain-docs`, …
-- no sprint, no `artefacts/`, no `docs/` tier system — `backlog/` is the one borrowed convention,
+- no workflow gate, no preflight, no autonomy question — no `/shape`, `/sprint`,
+  `/dynamic-workflow`, `build`, `maintain`, …
+- no sprint, no `agent-artifacts/`, no `docs/` tier system — `backlog/` is the one borrowed convention,
   a plain ticket index for work not being done now, with no board and no sprint above it; `docs/`
   is flat research the template's decisions rest on — read it before re-deciding what it settles
 - no `project-init` run, no domain, no scaffolded instruction file — the root `AGENTS.md`
@@ -48,7 +48,7 @@ Writing to it is not.
 
 ```
 workspace_TEMPLATE/            ← harness-neutral; installs to ~/.agents/ except where noted
-├── AGENTS.md                  ←   the always-loaded global instruction file — per {home}; budget ~2.3k
+├── AGENTS.md                  ←   the always-loaded global instruction file — per {home}; budget ~1k
 ├── agents/{group}/*.md        ←   agent definitions — per {home}, harness-registered, so not a skill
 ├── skills/{name}/SKILL.md     ←   one folder per skill; templates/ and references/ beside it
 ├── project_TEMPLATE/          ←   scaffold copied into each initialised project

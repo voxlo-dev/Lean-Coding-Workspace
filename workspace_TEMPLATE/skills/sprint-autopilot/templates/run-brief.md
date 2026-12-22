@@ -4,10 +4,10 @@ The dispatch brief for one pipeline run (template:
 `~/.agents/skills/sprint-autopilot/templates/run-brief.md`), written by the conductor to
 `.temp/dispatch/{sprint}-{n}/brief.md`. Paths, never inlined content.
 
-- **Working directory:** {absolute repo path} · branch `{sprint-slug}`
+- **Working directory:** {absolute repo path} · branch `{sprint}`
 - **Invoke:** `{workflow}` on {`T-NNN`, …}
-- **Pipeline row:** `artefacts/{sprint}/sprint.md` → Pipeline row {n} · mode {auto | review} · strategy {preset · e2e no/automation/agent · delegation | —}
-- **Inputs:** {ticket paths · mockup paths · `artefacts/{sprint}/sprint-decisions.md`}
+- **Pipeline row:** `agent-artifacts/{sprint}/sprint.md` → Pipeline row {n} · mode {auto | review} · strategy {preset · e2e no/automation/agent · delegation | —}
+- **Inputs:** {ticket paths · mockup paths · `docs/decisions.md`}
 - **Constraints:** {standing constraints from the user that no file states — else none}
 
 ## Standing rules

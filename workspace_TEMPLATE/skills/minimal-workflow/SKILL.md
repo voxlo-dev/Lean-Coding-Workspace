@@ -1,6 +1,6 @@
 ---
 name: minimal-workflow
-description: "Use for a single, small, well-scoped change above ~20 LOC (below it, no workflow) — a minor feature or a bugfix that needs no spec: a short interview and a plan in the chat, then ship."
+description: "Legacy, for local or weaker models that need close guidance — only when the user names it or a `sprint-autopilot` pipeline row calls it, never picked by yourself: one small, well-scoped change with a short interview and a plan in the chat."
 ---
 
 # Minimal Workflow
@@ -13,8 +13,8 @@ Smallest possible ceremony: no spec, no other workflow skills. Dispatched by `sp
 4. **Implement** — a change leaning on a third-party library/framework/API → current usage via **context7**, not recall.
 5. **Test, if the project has a test setup** — prefer automated: find an existing test covering the change, else write one or extend the closest. No test setup at all → skip to step 7 and hand off for manual verification.
 6. **Loop to green.**
-7. **Minimal docs & memory maintenance** — the essentials inline, skills uninvoked; the large workflow runs catch the drift. **Changed behaviour without a spec?** One line into the sprint file's **Behaviour context** — `close-sprint` folds that into `docs/behaviour.md`.
-8. **Board, only if a ticket drove this** — flip its status to `to test` on the sprint board. A fix done on the spot needs no ticket; anything left undone becomes one in `backlog/`.
+7. **Minimal docs & memory maintenance** — the essentials inline, skills uninvoked; changed behaviour goes into the module doc.
+8. **Ticket, only if one drove this** — `to test` per `~/.agents/skills/shape/references/tickets.md`; anything left undone becomes one.
 9. **Commit** — change, docs and board in one.
 
 **Hand off when automation isn't worth it** — a non-trivial, very niche change, or a test that's hard to write (no framework, hard-to-test feature): pause and let the user verify before committing. Weigh manual testing against the cost of automating.

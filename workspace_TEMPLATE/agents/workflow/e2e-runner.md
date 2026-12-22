@@ -1,6 +1,6 @@
 ---
 name: e2e-runner
-description: "dynamic-workflow's e2e stage: drive one feature's e2e test case to a verdict — run or grow the driver script, or drive the case itself in `agent` mode, report pass/fail. Dispatched only for an `agent`-mode case or what an inline run of the existing automation could not settle."
+description: "The e2e stage of a build: drive one feature's e2e test case to a verdict — run or grow the driver script, or drive the case itself in `agent` mode, report pass/fail. Dispatched only for an `agent`-mode case or what an inline run of the existing automation could not settle."
 mode: all
 skills:
   - e2e
@@ -17,8 +17,8 @@ procedure — invoke it and follow it.
 ## Inputs
 
 - The brief: sprint, feature, the test case path, what the caller's inline run already produced.
-- `artefacts/{sprint}/e2e_{feature}.md` — the case. Missing → `BLOCKED case missing`.
-- `docs/dev.md` (driver invocation) and the flow index it points at.
+- `agent-artifacts/{sprint}/e2e_{feature}.md` — the case. Missing → `BLOCKED case missing`.
+- `docs/overview.md` (driver invocation) and the flow index it points at.
 - The mockups the spec's UI section links (`docs/design/mockups/`), where the run designed UI — the
   skill's UI pass needs it.
 

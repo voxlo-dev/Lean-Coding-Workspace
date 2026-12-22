@@ -22,7 +22,7 @@ Desktop.ini
 *.log
 
 # Disposable working files: e2e output (screenshots, traces, throwaway scripts) and dispatch
-# briefs, reports and transcripts. Cleared at close-sprint; safe to delete at any time.
+# briefs, reports and transcripts. Cleared when a sprint closes; safe to delete at any time.
 .temp/
 
 # Build output / dependencies (uncomment / extend per stack)

@@ -3,7 +3,7 @@
 Template: `~/.agents/skills/dynamic-workflow/templates/handoff.md` — filled per `dynamic-workflow`'s
 loop for a `package-worker`, whose definition carries the standing rules and the return.
 
-- **Spec:** `artefacts/{sprint}/spec_{feature}.md` → **package {n}** — read **Strategy**,
+- **Spec:** `agent-artifacts/{sprint}/spec_{feature}.md` → **package {n}** — read **Strategy**,
   **Components** and your package entry, whose acceptance criteria you are judged against; the rest
   only where those point. Your anchor if you compact.
 - **From earlier reports:** {what this package depends on that the spec doesn't say — a moved

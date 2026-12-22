@@ -7,9 +7,9 @@
     build, publication, workflow names, secrets, store listing, environments. An installed
     domain's `Domain-Recipe.md` → Engineering seed only filled it once, at init.
   - OPTIONAL doc, kept only where the project actually publishes. No releases → delete it.
-  - SYSTEM-INDEPENDENT ONLY, like `dev.md`: credential *names* and where they are configured,
+  - SYSTEM-INDEPENDENT ONLY, like `overview.md`: credential *names* and where they are configured,
     never their values; local paths and personal tooling go to project memory.
-  - BOUNDARIES: day-to-day build/debug → `dev.md`; signing, tracks and store metadata → here.
+  - BOUNDARIES: day-to-day build/debug → `overview.md`; signing, tracks and store metadata → here.
   - WHO WRITES: the user, or `release` when it finds the doc missing. Waivers are appended by
     `release` and re-checked every run.
 -->
