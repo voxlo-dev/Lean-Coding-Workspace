@@ -26,7 +26,8 @@ Onboard a repo end-to-end. Owns the **initial** doc creation (it does the deep e
 5. **Code style & file format** — settled once, so no later diff fights over it.
    - **Detect first**: the dominant line endings, indent (tabs/spaces, width), charset and final newline in the existing code; any `.editorconfig`, `.gitattributes`, formatter or linter config; naming, import order, error handling and comment density in a few representative files. New repo → each recipe's **Format** and **Conventions**.
    - **Interview, small** — ≤4 questions, one at a time, multiple-choice, the detected or domain form as the recommended option. Ask only where code, configs and recipes leave it open or the code contradicts itself; an existing formatter config is an answer, not a question.
-   - Settles: file format, formatter (the recipe's, else the stack's standard), the conventions for `AGENTS.md` → **Code style**, and whether to reformat the existing tree.
+   - **Profile** — one of the three in `references/code-style-profiles.md`, with exceptions per area. Existing code → recommend the one it already shows; new → the one fitting size and lifetime.
+   - Settles: profile, file format, formatter (the recipe's, else the stack's standard), the conventions for `AGENTS.md` → **Code style**, and whether to reformat the existing tree.
 
 6. **Plan & pause** — present the plan (domain, scaffold vs. merge, modules and docs, code style & formatter, test framework), get feedback, proceed only after approval.
 
@@ -80,4 +81,4 @@ Onboard a repo end-to-end. Owns the **initial** doc creation (it does the deep e
 
 12. **Commit** — `git init` first if the directory isn't a repo yet. (PR instead, if the repo uses that flow.)
 
-13. **Checkpoint** — invoke `checkpoint`; `open-sprint` starts in a fresh chat.
+13. **Checkpoint** — invoke `checkpoint`; the first work starts in a fresh chat, with `shape`, `sprint` or `build`.

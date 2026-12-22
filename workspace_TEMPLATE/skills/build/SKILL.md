@@ -14,7 +14,7 @@ Fixed are the agreement before and the result after; the way between is yours.
 3. **Propose plan and strategy** in the chat, as short as the change allows:
    - what changes where, in which order, what stays out
    - the size: small related tickets share one run; large work is cut into packages, each with an observable outcome and its own commit
-   - the strategy, already decided and each choice with its reason: which core behaviour gets tests, e2e or not, and subagents, a review, a spec or mockups only where they pay. The user corrects it, never fills it in.
+   - the strategy, already decided and each choice with its reason: which core behaviour gets tests, e2e or not, and subagents, a spec or mockups only where they pay; `adversarial-review` for a risky change — auth, data migration, concurrency, large scope. The user corrects it, never fills it in.
 4. **Get the approval** before touching code.
 
 Work that spans several chats or gets delegated → write the approved plan to `agent-artifacts/{sprint}/plan_{slug}.md` and keep its state current.

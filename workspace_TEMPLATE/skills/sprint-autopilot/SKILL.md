@@ -1,28 +1,35 @@
 ---
 name: sprint-autopilot
-description: "Use to run a whole sprint from one conductor chat: plans inline up front (open-sprint, every question settled, sprint-wide UI design, an automation pipeline the user approves), then dispatches each pipeline run as its own headless harness process or app session and relays escalations up to the user. Needs a full-run row per dispatched workflow in ~/.agents/DISPATCH-GUIDE.md. Invokable directly or via /sprint-autopilot."
+description: "Use to run a whole sprint from one conductor chat: plans inline up front (sprint, every question settled, sprint-wide UI design, an automation pipeline the user approves), then dispatches each pipeline run as its own headless harness process or app session and relays escalations up to the user. Needs a full-run row per dispatched workflow in ~/.agents/DISPATCH-GUIDE.md. Invokable directly or via /sprint-autopilot."
 ---
 
 # Sprint Autopilot
 
 A conductor above the sprint. **Plan** talks with the user and front-loads every decision; **Conduct** holds only the sprint file, reports and open questions, while each workflow run builds in a fresh context. The sprint file is the whole state — any chat resumes from it.
 
-**Requires** `~/.agents/DISPATCH-GUIDE.md` with a `full run` row in the section of each workflow the pipeline dispatches, plus its Rules, Launch, Verdict and Resume. Missing → say so, offer `/dispatch-configurator`, stop; the plan phase alone is still `open-sprint`.
+**Requires** `~/.agents/DISPATCH-GUIDE.md` with a `full run` row in the section of each workflow the pipeline dispatches, plus its Rules, Launch, Verdict and Resume. Missing → say so, offer `/dispatch-configurator`, stop; without it, `sprint` and `build` still do the work by hand.
 
 ## 0. Detect the phase
 
 Read `AGENTS.md` → **Current sprint**, then its sprint file.
 
-- No active sprint, or one whose **Pipeline** has no Mode yet → **Plan** (an opened sprint resumes at step 3).
+- No active sprint, or one whose file has no **Pipeline** → **Plan** (an open sprint starts at step 2).
 - Pipeline approved → **Conduct** at its first row not `done`.
 
 ## Plan — inline, with the user
 
-1. **Open the sprint** — run `open-sprint` (and with it `shape`), minus its step 4: this skill continues.
+1. **Open the sprint** — run `sprint` → **Open** without its last step: this skill continues.
 2. **Settle everything up front** — no run may need the user for what could be asked now. Per pulled ticket, walk what `spec-design` would ask — scope in/out, success criteria, the approach where a real choice exists, constraints — and write the answers into the ticket. Every open decision on the board gets settled now (`docs/decisions.md`); one that cannot be stays a `decision` ticket, and the rows depending on it wait behind it.
 3. **Design the sprint's UI in one pass** — invoke `ui-design`: the styleguide if missing, then every UI ticket worked into the area mockups it touches, all in one review. Link those mockups in each ticket's **Links**; runs build against it and design nothing new.
-4. **Refine the pipeline** — `open-sprint`'s rough **Pipeline** (`shape`'s `SPRINT_TEMPLATE.md`), rows in run order, `Depends on` respected.
-   - **Workflow** per row: a `build` row becomes `dynamic-workflow` or, where small, `minimal-workflow` — `build` agrees with the user, a dispatched run cannot; `manual` for what the user does or verifies by hand, `cowork-workflow` rows included — never dispatched.
+4. **Write the pipeline** — a **Pipeline** section above the board in `sprint.md`, rows in run order, `Depends on` respected:
+
+   ```markdown
+   | # | Tickets | Workflow | Strategy | Mode | Status |
+   | --- | --- | --- | --- | --- | --- |
+   | {n} | {`T-NNN`, …} | {dynamic-workflow · minimal-workflow · manual} | {preset · e2e no/automation/agent · delegation — or —} | {auto · review — or —} | {pending · running {session} · done · blocked · manual} |
+   ```
+
+   - **Workflow** per row: `dynamic-workflow` or, where small, `minimal-workflow` — `build` agrees with the user, a dispatched run cannot; `manual` for what the user does or verifies by hand, `cowork-workflow` rows included — never dispatched.
    - **Fill each row** — every dispatch pays a cold start, so related tickets share one, aiming at a size in ticket effort (S = 1 · M = 2 · L = 4): **minimal row ~L**, **dynamic row ~XL = 8** (2 L · 4 M · 8 S).
    - **Strategy** per dynamic row: testing preset, e2e no/automation/agent, delegation — decided as `spec-design` steps 3–4 would, here once for the whole sprint.
    - **Mode**: `auto` — the run writes a lean spec nobody reviews · `review` — the run stops at its spec for the user. Default `auto`, `review` where the user wants to see the *how*.
@@ -41,4 +48,4 @@ Per row, in order, skipping `manual` and rows waiting on an unsettled decision:
    - `BLOCKED` or no verdict → read the report and `git log`; then resume with guidance, re-dispatch with a narrowed brief, or set the row `blocked` and capture a ticket, holding back its dependents. **Never take the work over yourself** — reaching for a source file is the signal to re-dispatch or ask.
 5. **No checkpoint** — never on your own initiative; the sprint file is the state, so a fresh chat resumes at step 0. Only the user's request runs `checkpoint`.
 
-**Wrap up** — every row `done`, `blocked` or `manual`: tell the user only what waits for them — `to test` tickets to verify, `manual` rows, blocked rows with their tickets. `close-sprint` stays the user's call.
+**Wrap up** — every row `done`, `blocked` or `manual`: tell the user only what waits for them — `to test` tickets to verify, `manual` rows, blocked rows with their tickets. closing the sprint stays the user's call.

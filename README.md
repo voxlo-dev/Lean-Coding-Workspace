@@ -1,14 +1,13 @@
 # Lean Coding Workspace
 
-**Turn your coding agent into a teammate that follows a process.**
+**Turn your coding agent into a teammate you can hand work to.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Agent-agnostic](https://img.shields.io/badge/agent-agnostic-6b46c1)
 ![Plain Markdown](https://img.shields.io/badge/plain-Markdown-black)
 
 A ready-made workspace for your AI coding agent: one lean instruction file plus a set of skills
-that take every change from idea to shipped code the same way — shape, spec, build, test,
-document, release.
+that take a change from idea to shipped code: shape, build, review, release.
 
 ## Quick start
 
@@ -32,14 +31,12 @@ project doc layouts ([details](INSTALL.md#compatibility)). **Read [SECURITY.md](
 - **A curated toolkit, not a zoo.** Two helpers, picked for the job: [codegraph](https://github.com/colbymchenry/codegraph)
   answers "how does this work" from a code graph instead of reading half the repo, and
   [context7](https://github.com/upstash/context7) brings current library docs instead of stale recall.
-- **Your workflow, your choice.** A quick fix, a specced feature, a change built together step by
-  step in the diff, or a whole sprint on autopilot — use the built-in workflows, or add others from a curated
-  [skill catalog](.agents/skills/workspace-sync/references/bundles.md) — superpowers, OpenSpec,
-  BMAD and more install straight into the workspace. Every skill is yours to change.
-- **Agile, the way you know it from work.** Backlog, sprints, a board, reviews and releases — the
-  agent keeps the rhythm, you make the calls.
+- **Room to think.** You agree on the plan, the agent decides how to build it, and a short definition
+  of done keeps tests, docs and tickets in line. Prefer to steer every step? Build it together in the
+  diff. Every skill is yours to change.
+- **Agile where it helps.** Backlog, tickets and releases always; sprints when you want them.
 - **Nothing gets forgotten.** Knowledge moves up in stages — a short handout between chats, tickets
-  for open work, a folder per sprint, lasting docs for what shipped, memory for the rest.
+  for open work, a folder per sprint or month, lasting docs for what shipped, memory for the rest.
 - **Domains on demand.** Specialist skills and knowledge for Unity, Android, web or academic writing
   load only in the projects that need them. Build your own with `/domain-init`.
 - **Light on context — made for the small plan.** About 1k tokens are always loaded; everything
@@ -86,14 +83,15 @@ Alphabetical within each section.
 
 | Skill | What it does |
 | --- | --- |
-| `open-sprint` | plans the next sprint, pulls tickets onto the board with a rough workflow plan, opens the branch, then hands off by checkpoint, autopilot or threads |
 | `shape` | turns a fuzzy idea or brainstorm into concrete tickets |
+| `sprint` | optional: bundles tickets under a goal and a branch, later tests, merges and closes them |
 | `ui-design` | look and feel: colors, typography, layout, styleguide, mockups |
 
 ### Build
 
 | Skill | What it does |
 | --- | --- |
+| `adversarial-review` | a fresh agent attacks a change, the author fixes or refutes, at most three rounds |
 | `build` | the default: questions and an approved plan up front, then the agent works freely to a fixed definition of done |
 | `cowork-workflow` | the same, but step by step, each one reviewed by you in the diff |
 | `e2e` | end-to-end tests that grow into a reusable script |
@@ -113,7 +111,6 @@ Fixed step-by-step pipelines for local or weaker models; they run only when you 
 
 | Skill | What it does |
 | --- | --- |
-| `close-sprint` | clears the board, distils the sprint into docs, merges to main |
 | `release` | changelog, version bump, security gate, release PR, ship and tag |
 
 ### Keep current

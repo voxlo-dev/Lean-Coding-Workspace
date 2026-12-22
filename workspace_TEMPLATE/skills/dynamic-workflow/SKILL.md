@@ -42,6 +42,6 @@ Repeat until every package is done, then the green gate (step 3) delegated the s
 **Orchestrator rules:**
 
 - **Write handoffs and read reports.** Reaching to open a source file and fix it is the signal to re-dispatch or escalate instead.
-- **Believe the report** — its test state stands, never re-run to check it; only `close-sprint` runs the whole suite again. **No recaps:** per report one line to the user — package, verdict, what needs them — never a restated report, and no closing summary of what the board and commits already show.
+- **Believe the report** — its test state stands, never re-run to check it; only the sprint's close runs the whole suite again. **No recaps:** per report one line to the user — package, verdict, what needs them — never a restated report, and no closing summary of what the board and commits already show.
 - **Sequential only.** One subagent at a time, each handoff building on the previous report.
 - **Decide, don't grind.** A blocked subagent's obstacle is resolved per step 3, never absorbed into your context.

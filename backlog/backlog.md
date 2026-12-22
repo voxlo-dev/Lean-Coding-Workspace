@@ -11,9 +11,5 @@ Ticket index · template: `workspace_TEMPLATE/skills/shape/templates/TICKET_TEMP
 ## Backlog
 
 - [`T-011`](T-011-user-channel.md) User channel module over Telegram — every run notifies and asks in one chat, answers routed back · feature · medium · M
-- [`T-018`](T-018-optional-sprint.md) Optional sprint — a sprint is goal, board and branch, handled by one short skill · refactor · high · L
-- [`T-019`](T-019-adversarial-review.md) Adversarial review — a second agent hunts bugs, the author fixes or refutes, in at most three rounds · feature · medium · M
-- [`T-021`](T-021-code-style-profiles.md) Code-style profiles — `project-init` sets a design profile that settles conflicts between principles · feature · medium · M
-- [`T-022`](T-022-thin-bundles.md) Thin the bundle catalog — keep codegraph and context7 as standard, drop most bundles, stop recommending superpowers · chore · medium · S
 - [`T-023`](T-023-v2-migration.md) V2 migration, README and diagrams — move initialised projects to V2 and bring the public docs in line · chore · high · L
 - [`T-013`](T-013-github-projects-board.md) GitHub Issues as ticket backend — a project picks GitHub Issues instead of ticket files, with an optional GitHub Project as kanban board · feature · medium · L

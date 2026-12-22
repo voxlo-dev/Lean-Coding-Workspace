@@ -28,6 +28,10 @@ Delete the section for a project with none.}
 
 ### Code style
 
+**Profile:** {Lean · Structured · Performance — what wins when principles collide; exceptions per area}
+
+{its rules, adapted to the stack}
+
 {format: `{command}` — run on the changed files before every commit · conventions from `project-init`'s interview, defaulting to those of the domains above}
 
 ## Workflow settings
@@ -53,4 +57,4 @@ Delete the section for a project with none.}
 
 ## Current sprint
 
-{`none`, or the active sprint `{YY-MM}-{slug}` — its folder in `agent-artifacts/` and its branch. Set and reset by `open-sprint` and `close-sprint`.}
+{`none`, or the active sprint `{YY-MM}-{slug}` — its folder in `agent-artifacts/` and its branch. Set and reset by `sprint`.}

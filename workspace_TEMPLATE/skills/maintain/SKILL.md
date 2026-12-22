@@ -22,7 +22,7 @@ Give everything this run made true exactly one home. Judge from your changes whi
 | a **fact** about this machine or user, or one no file above holds | memory |
 | something still to do | a ticket |
 
-`product/` and `design/` may wait for `close-sprint`. Skip an optional doc the project doesn't have; `docs/release.md` is the user's and `release`'s.
+`product/` and `design/` may wait for the sprint's close. Skip an optional doc the project doesn't have; `docs/release.md` is the user's and `release`'s.
 
 ## Docs
 

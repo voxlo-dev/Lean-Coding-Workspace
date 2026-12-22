@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: "Use to end a chat at a phase boundary rather than let compaction hit mid-work: writes CHECKPOINT.local.md, an untracked handout carried across chats until worked off or the sprint closes. Runs only at the end of open-sprint, dynamic-workflow and project-init — never while a sprint-autopilot pipeline is active — or on the user's explicit request. \"Continue later\" is no such request: finish the current step and resume later in the same chat. Invokable directly or via /checkpoint."
+description: "Use to end a chat at a phase boundary rather than let compaction hit mid-work: writes CHECKPOINT.local.md, an untracked handout carried across chats until worked off or the sprint closes. Runs only at the end of dynamic-workflow and project-init — never while a sprint-autopilot pipeline is active — or on the user's explicit request. \"Continue later\" is no such request: finish the current step and resume later in the same chat. Invokable directly or via /checkpoint."
 ---
 
 # Checkpoint
@@ -24,4 +24,4 @@ Applied honestly the last block is often empty, the summary rarely. Nothing left
 
 Finally, set the chat title per `{home}/adapter/chat-title.md` where it exists. Then tell the user to continue in a **new chat**; the handout only pays off if the context resets.
 
-**Reading it:** act on it, strike what got settled, and delete the file only once nothing is left — important points ride along until sprint end, where `close-sprint` deletes it regardless.
+**Reading it:** act on it, strike what got settled, and delete the file only once nothing is left — important points ride along until the sprint closes, which deletes it regardless.

@@ -1,6 +1,6 @@
 ---
 name: release
-description: "Use to publish a version: compose the changelog from every sprint and sprintless ticket since the last release tag, bump the version, pass the security & data gate (audit, secrets, backup, migration test), open the release PR, run CI, audit it, ship (GitHub release · CI deploy · domain store; production only after the user accepts the risks) and tag. Spans one or more closed sprints and runs after close-sprint, never inside one. Solo projects: on request only. Invokable directly or via /release."
+description: "Use to publish a version: compose the changelog from every sprint and sprintless ticket since the last release tag, bump the version, pass the security & data gate (audit, secrets, backup, migration test), open the release PR, run CI, audit it, ship (GitHub release · CI deploy · domain store; production only after the user accepts the risks) and tag. Spans any number of closed sprints and never runs inside one. Solo projects: on request only. Invokable directly or via /release."
 ---
 
 # Release
@@ -97,4 +97,3 @@ Tag `v{version}` on `release` — via `gh release create` where a GitHub release
 
 - Produces: the version bump on `main`, `agent-artifacts/release-{version}/release.md` (scope, changelog, gate results, state, links), the PR, the audit, the tag, whatever the target published.
 - Consumes closed sprints; neither opens nor closes one. Touches no `backlog/`, board or `docs/` — except a waiver line in `docs/release.md`.
-- Then → `open-sprint`, if it isn't already running.

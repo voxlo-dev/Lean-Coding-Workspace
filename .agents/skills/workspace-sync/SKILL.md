@@ -59,7 +59,7 @@ That leaves `{home}/adapter/` holding whatever the target needs later, in three 
 | `project/` | copied into a repo root as-is | `project-init` |
 | `project-merge/` | merged into the repo's **Project config** from the manifest | `project-init` |
 | `merge/` | merged into `{home}`'s own config | this skill, below |
-| `threads.md` | read in place | `open-sprint` |
+| `threads.md` | read in place | `sprint` |
 
 A folder absent from a target's overlay means that target lacks that capability; report it as
 missing rather than working around it. A merge keeps keys already present and substitutes any `{x}`. Then finish the two things a copy cannot do:
@@ -88,10 +88,10 @@ Needed by `release` and any project on the PR flow; skip for a user working pure
 Third-party skill sets, peers of the workspace: **no workspace skill ever invokes one**, so any can be dropped. Catalog: `references/bundles.md` beside this skill. The user's pick: `~/.agents/BUNDLES.md`, user-owned — `| id | source | kind | ref | installed |`, no rows = declined.
 
 - **Pick** — manifest missing, or the user asks to change it → one multi-select question from the catalog rows (`id` — *pick when*), "Other" taking any repo URL; write the manifest. Otherwise take it as it stands. **Pinned:** an entry installs at its recorded `ref`; moving it to the source's current HEAD is an update — show the upstream diff since `ref` and install only on the user's OK.
-- **Fetch** the source shallow into scratch and install **only the row's *take***: skill folders flat into `~/.agents/skills/`, linked like step 2's; agents flat per step 2's conversion rules; a `plugin` row through the target's plugin mechanism, reported missing on a target without one. **Never** hooks, commands, rules, plugin manifests, or a skill whose description loads it every session — always-loaded context steers every session; the one exception is a `plugin` row whose *take* declares its own, named in the pick question. An "Other" source gets the same filter, its *take* agreed with the user first. **Never run a source's own script** (installer, converter) before showing it to the user and getting their OK.
+- **Fetch** the source shallow into scratch and install **only the row's *take***: skill folders flat into `~/.agents/skills/`, linked like step 2's; agents flat per step 2's conversion rules; a `plugin` row through the target's plugin mechanism, reported missing on a target without one. **Never** hooks, commands, rules, plugin manifests, or a skill whose description claims every session or general development work ("use before any creative work") — it would take the work from `build`. An "Other" source gets the same filter, its *take* agreed with the user first; a workflow the user asks for by URL is theirs to have, once you named that effect. **Never run a source's own script** (installer, converter) before showing it to the user and getting their OK.
 - **Collisions** — a name a workspace skill or agent, another entry or a harness built-in command already holds → ask: skip, or install as `{id}-{name}`. Never overwrite.
 - **Needs** → install with the user's OK; declined → report the entry as installed but inert. Per-project setup stays with the bundle's entry skill, never run here.
-- **Record** the fetched `ref` and every installed name. An entry dropped from the manifest → delete exactly its recorded names, links included.
+- **Record** the fetched `ref` and every installed name. An entry dropped from the manifest → delete exactly its recorded names, links included. **An installed entry the catalog doesn't list, or one that steers general work** (superpowers' `brainstorming` and `test-driven-development`) → name it with its effect and offer to remove it; kept → leave it as installed, never update it.
 
 ## 6. Restart — pause
 
