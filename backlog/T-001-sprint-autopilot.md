@@ -4,7 +4,7 @@
 - **Category:** feature
 - **Importance:** medium
 - **Effort:** M
-- **Depends on:** `T-011` for unattended runs
+- **Depends on:** `T-016`, `T-018` · `T-011` for unattended runs
 
 ## Why
 
@@ -19,6 +19,7 @@ its own ~16k system prompt. The skill buys context quality, **not** usage saving
 
 ## What
 
+- **Rebase on V2:** conduct `build` runs instead of the legacy workflows, plan from the slim sprint.
 - **Prove the Claude route:** one real sprint through Plan and Conduct — a `NEEDS_DECISION` resumed
   on its session, a `review`-mode spec stop, a fresh-chat resume from the Pipeline section. Then
   `/dispatch-configurator` writes the live guide's `full run` rows from a passing probe.
