@@ -13,15 +13,27 @@ Fixed are the agreement before and the result after; the way between is yours.
 2. **Ask** — everything that is the user's to decide: behaviour, scope, UX, architecture that is hard to reverse. What the code answers is no question. In the same round the **autonomy**: run through, or stop before each commit — unless `AGENTS.md` → **Workflow settings** pins it.
 3. **Propose plan and strategy** in the chat, as short as the change allows:
    - what changes where, in which order, what stays out
+   - the size: small related tickets share one run; large work is cut into packages, each with an observable outcome and its own commit
    - the strategy, already decided and each choice with its reason: which core behaviour gets tests, e2e or not, and subagents, a review, a spec or mockups only where they pay. The user corrects it, never fills it in.
 4. **Get the approval** before touching code.
 
-Work spanning several chats → write the approved plan to `agent-artifacts/{sprint}/plan_{slug}.md` and keep its state current.
+Work that spans several chats or gets delegated → write the approved plan to `agent-artifacts/{sprint}/plan_{slug}.md` and keep its state current.
 
 ## Build
 
 - A new product question is always asked, autonomous or not; carry on with what doesn't depend on it.
 - Departing from the approved plan in scope, behaviour or architecture → new approval. Anything smaller → decide, and say so at the end.
+- Run the tests you touch while building, the full suite once at the end.
+- About five failed approaches to one problem → ask the user, with what you tried.
+
+## Delegate
+
+The approved strategy is the user's go-ahead for subagents; where `~/.agents/DISPATCH-GUIDE.md` exists, it may send work out per that guide.
+
+- Worth it for work that is self-contained and heavy on reading, or would flood your context — each start costs ~30k tokens. Small packages, fixes and docs stay with you.
+- Pick the class per `AGENTS.md` → **Subagent model**. Writers run one at a time, readers in parallel.
+- Hand a package to a `package-worker`: the path of the plan and the package's name, plus what earlier reports changed. Don't read its code first.
+- Take the report as it stands; the full suite at the end is the check. An `advice`, `blocked` or `limit` report is yours to answer: resume the worker, narrow the package, or ask the user.
 
 ## Done
 
