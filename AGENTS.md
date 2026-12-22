@@ -48,7 +48,7 @@ Writing to it is not.
 
 ```
 workspace_TEMPLATE/            ← harness-neutral; installs to ~/.agents/ except where noted
-├── AGENTS.md                  ←   the always-loaded global instruction file — per {home}; budget ~2.3k
+├── AGENTS.md                  ←   the always-loaded global instruction file — per {home}; budget ~1k
 ├── agents/{group}/*.md        ←   agent definitions — per {home}, harness-registered, so not a skill
 ├── skills/{name}/SKILL.md     ←   one folder per skill; templates/ and references/ beside it
 ├── project_TEMPLATE/          ←   scaffold copied into each initialised project

@@ -42,7 +42,7 @@ project doc layouts ([details](INSTALL.md#compatibility)). **Read [SECURITY.md](
   for open work, a folder per sprint, lasting docs for what shipped, memory for the rest.
 - **Domains on demand.** Specialist skills and knowledge for Unity, Android, web or academic writing
   load only in the projects that need them. Build your own with `/domain-init`.
-- **Light on context — made for the small plan.** About 2.3k tokens are always loaded; everything
+- **Light on context — made for the small plan.** About 1k tokens are always loaded; everything
   else loads only when used, so a small subscription goes a long way.
 - **The right model for each step.** Hand single steps — a build package, an end-to-end test — to
   another agent tool or a local model, while your main chat keeps the overview. `/dispatch-configurator`

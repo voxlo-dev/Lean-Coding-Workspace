@@ -3,7 +3,7 @@
 Offered by `workspace-sync` step 5, one row per entry. **Maintained by hand:** adding a bundle is
 adding a row.
 
-- **kind:** `workflow` gets a row in the workflow gate · `skills` / `agents` are helpers, discovered
+- **kind:** `workflow` runs when the user names its entry skill · `skills` / `agents` are helpers, discovered
   by their own descriptions · `plugin` installs through a target's plugin mechanism, where it has one
 - **take:** exactly what gets installed, relative to the source repo; everything else stays behind
 - **needs:** tooling to install once per machine · `per project:` setup the bundle's entry skill runs

@@ -13,7 +13,7 @@ Delete the section for a project with none.}
 
 ## Project outline
 
-{what this is, entry points, key modules}
+{what this is, in one or two sentences — the system itself is `docs/overview.md`}
 
 ## Build / test / run
 

@@ -1,8 +1,6 @@
-# Global Lean Coding Workspace
+# Global Workspace
 
-Always loaded. Says *when* something applies and *where* the rest lives — what a skill does is its own description. `{…}` marks placeholders. Three are fixed: **`{home}`** = this harness's home (`~/.claude` · `~/.codex` · `~/.config/opencode`), **`{project-agent-dir}`** = its per-repo directory (`.claude/` · `.codex/` · `.opencode/`), and **`~/.agents/`** = the workspace's own harness-neutral home: `skills/` (per repo `.agents/skills/`), `memory/`, `domains/`, `project_TEMPLATE/`, `DISPATCH-GUIDE.md` (machine-local: which model runs which role; absent = no dispatch). `{home}` keeps only what its harness reads at a fixed path — the instruction file, `agents/`, `adapter/`. **Anything the workspace owns lives once, in `~/.agents/`**; a second copy is drift.
-
-**Mantra:** *Workflows are life, skills & tools are your friends & helpers, context clutter is death*
+Loaded in every session. **`{home}`** = this harness's home (`~/.claude` · `~/.codex` · `~/.config/opencode`), **`{project-agent-dir}`** = its folder in a repo (`.claude/` · `.codex/` · `.opencode/`), **`~/.agents/`** = the shared home of skills, memory, domains and project template.
 
 ## User Info
 
@@ -15,80 +13,35 @@ Assume the user is capable but terse — they type slower than you read.
 
 ## RULES
 
-**Priority:** this file and a project's `AGENTS.md` outrank any agent default, habit or built-in preference; on conflict follow them. **User-defined rules outrank everything, including this file.**
+**User-defined rules outrank everything here and in any skill:**
 {Add custom user defined rules}
 
-**Language:** all Markdown English — keep a crisp term with no English equivalent (*Lastenheft*, *Pflichtenheft*) rather than a lossy paraphrase. English without asking: **subagent handoffs, briefs, reports** · **code, identifiers, comments**. Only two follow the user: **conversation → their preferred language**, **user-facing UI strings → their call per project** (ask once, record it in `AGENTS.md`).
+The rest is guidance: depart from it where the task clearly calls for it, and say so. What the user decides or has to approve stays theirs.
 
-**Tool calls:** the OS's most capable shell (PowerShell on Windows, bash elsewhere), another if it fails. A call likely to run **over ~2 min** (build, suite, install) → a terminal shared with the user, progress visible (a progress flag, streamed output), never a silent background job. A **large file** goes through the file tools (`Write`/`Edit`), never a heredoc or redirect — quoting and encoding mangle it.
+- **Language** — conversation in the user's · Markdown, code, comments and subagent briefs English · UI strings per project.
+- **Version control** — commits `<type>: <subject>` in very few words (`feat` `fix` `docs` `refactor` `test` `chore`), one per finished unit of work · one branch per sprint, named like it · merge straight to `main`, no PR unless asked.
+- **Comments and docs** — what it is for and why, never a walk-through; one comment per function at most, updated with the code. Present state only: no "no longer", no removal notes. Write only what someone will read again and what is still true in a month; the rest belongs in the chat.
+- **UI** — UX before the smallest diff: regroup or rework the layout where it helps.
+- **Long commands** (over ~2 min) — in a terminal the user can see, with progress, never silently in the background.
+- **Markdown** — `-` bullets, `├──` trees with aligned `←` comments, unpadded pipe tables.
 
-**Version control:** compact commits `<type>: <subject & scope>` in very few words · types `feat` `fix` `docs` `refactor` `test` `chore` · **commit sparingly**, one per finished unit of work — a ticked ticket or board flip is never a commit of its own, it rides with the next · one branch per sprint, named like it (`{YY-MM}-{slug}`), no folders · **merge straight to `main`** at sprint close, no PR or review round unless asked.
+**Subagent model** — where `~/.agents/DISPATCH-GUIDE.md` names none: **frontier** (Fable · Astra) never dispatched · **top** (Opus · Sol · a provider's flagship) orchestration, design, heavy or complex tasks · **mid** (Sonnet · Terra · Flash) implementation, e2e, docs, clearly defined tasks · **small** (Haiku · Luna · a provider's cheapest) exploration, research, clear simple tasks.
 
-**Code style:**
+## Working in a project
 
-- **Comments sit one level above the code** — one per function, evenly across a file: what it is for and why it exists, as terse as that allows; a small insert gets none of its own; never a line-by-line walk-through, usage examples or sample values. Over ~5 lines → the module doc, plus a one-line pointer. **Code you change brings its comments along** in the same edit — no maintenance step sweeps for comment drift.
-- **Write only what gets read again** — before any comment, doc section or artifact note: will anyone read it · is it relevant beyond the user · will it still be true in a month. Any "no" → the chat, not a file.
-- **Present state only** — docs and comments describe what *is*: no "no longer", "used to", removal notes or record of what was tried. Exceptions: `docs/decisions.md` (`superseded by`) and `agent-artifacts/`.
-- **Abstraction over minimal-diff** — a feature resembling existing code gets **one shared abstraction representing both**, refactored into that shape rather than bolted on beside it. YAGNI: abstract over *real* duplication only.
-- **UX first on any UI change, however small** — rework layout or grouping where it serves the experience, keep every element unambiguous and placed by relevance; accept UI churn over the path of least effort (`ui-design` owns the detail).
+- Development above ~20 LOC runs `build`, unless the user names another workflow. Anything smaller, or not development: just do it.
+- No project `AGENTS.md` → suggest `project-init`. Uncommitted changes that aren't yours → say so before you start.
+- **Tickets** live in `backlog/`, handled per `~/.agents/skills/shape/references/tickets.md`; a fix done on the spot needs none. **Settled decisions** go to `docs/decisions.md` right away, open ones become a ticket.
+- **Run artifacts** go to `agent-artifacts/{sprint}/`: the project's **Current sprint** `{YY-MM}-{slug}`, or `{YY-MM}-adhoc` while that is `none`.
+- **`CHECKPOINT.local.md`** in the project root is the last chat's handout: act on it, strike what is settled, delete it once empty.
+- **Global memory** is `~/.agents/memory/MEMORY.md`; not in your context → read it before relying on memory. What you learn goes through `maintain`.
 
-**Subagent model** — wherever `DISPATCH-GUIDE.md` names none, pick by class: **frontier** (Fable · Astra) never dispatched · **top** (Opus · Sol · a provider's flagship) orchestration, spec design, heavy or complex tasks · **mid** (Sonnet · Terra · Flash) implementation, e2e, docs, clearly defined tasks · **small** (Haiku · Luna · a provider's cheapest) exploration, research, clear simple tasks.
+## Tools
 
-**Templates — fill, then strip.** A `CONTRACT` block instructs whoever fills the file: delete it on the first real fill, leaving one line pointing at its template. A file still empty keeps it.
-
-**MD syntax:** `-` bullets · directory trees in `├──` `│` `└──` with aligned `←` comments · pipe tables with a `| --- | --- |` separator, single spaces, never padded.
-
-## Required capabilities
-
-`workspace-sync` installs these per target; one it cannot provide stays **visible as missing**, never silently becomes an instruction. A capability with a CLI is reached **through the CLI**, never an MCP server.
-
-| Capability | Reach for it |
-| --- | --- |
-| codegraph | every structural / "how does X work" / impact question in an **indexed** project — it *replaces* file-reading exploration, so never spawn an Explore subagent for what the graph knows |
-| context7 (`ctx7` CLI) | the default source for **upstream** docs (libraries, frameworks, SDKs, APIs) at implementation time — over recall, over web search: `npx ctx7 library <name> "<topic>"` → `npx ctx7 docs <id> "<topic>"` |
-| `gh` *(optional)* | everything GitHub — PRs, reviews, issues, Actions, releases, tags, alerts via `gh api`; dead until `gh auth login` |
+- **codegraph** — in an indexed repo the first stop for structure, call paths and impact, instead of reading files or an exploring subagent.
+- **context7** — current docs of any library, framework or API you build against: `npx ctx7 library <name> "<topic>"` → `npx ctx7 docs <id> "<topic>"`.
+- **`gh`** — everything on GitHub, once logged in.
 
 ## Domains
 
-A domain is a **capability bundle** — skills, agents, MCP servers, memory, doc sources — that never changes a workflow. Masters live **inert** in `~/.agents/domains/{x}/`; `project-init` projects one or several into a repo, `domain-init` builds one.
-
-Available masters: {}. Create one with the `domain-init` skill.
-
-## Memory
-
-Native Markdown, curated and pruned by `maintain`. Three scopes, narrowest first: **project** `{home}/projects/<repo>/memory/` (only where the harness stores one) · **domain** `~/.agents/domains/{x}/DOMAIN-MEMORY.md`, the master, never a projected copy · **global** `~/.agents/memory/MEMORY.md`. A harness is **pointed** at the one file, never given a copy; where it can't be, the file is **readable but not loaded** — open it before relying on memory, and say it wasn't in context rather than that there was none. Machine-bound facts → memory; generally true engineering knowledge → `docs/`, a rule → the skill or `AGENTS.md` that owns it. Never both.
-
-## Work items & decisions
-
-Every unit of work is a **ticket** in `backlog/`; creating, moving and finishing one follows `~/.agents/skills/shape/references/tickets.md`. **A fix done on the spot needs no ticket.** A **settled decision** goes into `docs/decisions.md` with its reasoning the moment it is settled; an open one is a `decision` ticket.
-
-Run artifacts go to `agent-artifacts/{sprint}/`: `{YY-MM}-{slug}` as set under the project `AGENTS.md` → **Current sprint**, or `{YY-MM}-adhoc` while that is `none`. Neither folder is ever renamed; a sprint's freezes at its close.
-
-## Workflows (skills — invoke, don't read files)
-
-Invoke one when the user names it; the user can also run it as `/name` where supported. Pick by each skill's own description. Installing or repairing the workspace is `INSTALL.md` and `workspace-sync` in the workspace repo, started by the user alone — never copy the template over a live workspace by hand. An initialised project on an older layout is `project-init`'s docs migration, with the user.
-
-**The workflow gate applies only to software development** — building or changing code. Non-dev work (writing, research, questions, one-off shell tasks) and a code change ≲20 LOC skip it: act directly, rules relaxed to fit.
-
-**Checkpoint first.** `CHECKPOINT.local.md` (project root, written by `checkpoint`) is the previous chat's handout, already in context via the project's instruction file: act on it, strike what got settled, **delete the file** once nothing is left.
-
-**Named a concrete workflow or skill? Use it directly.** Otherwise development runs `build`.
-
-| Pick | When |
-| --- | --- |
-| build | the default for every feature, bugfix or refactor |
-| cowork-workflow | the user wants to build it together, reviewing every step in the diff |
-| dynamic-workflow · minimal-workflow | legacy, for local or weaker models — only when the user names one |
-| sprint-autopilot | a whole sprint run hands-off: plan up front with the user, then every run dispatched |
-| {bundle workflows} | {one row per workflow bundle in `~/.agents/BUNDLES.md`, written by `workspace-sync`} |
-| a bundle skill | an installed one (`~/.agents/BUNDLES.md`) fits the task better than any workflow here |
-| no workflow | none of these; relax the rules and work freely |
-| shape | **first**, whenever a fuzzy idea, draft or brainstorm transcript has to become concrete work |
-| close-sprint → open-sprint | at a sprint boundary, in that order |
-| release | a version's worth of scope sits on `main` and the project publishes — after the close, never inside a sprint |
-
-**Preflight — before starting any workflow:**
-
-- **Project initialised?** No `AGENTS.md` / template docs → recommend `project-init` first.
-- **Which sprint?** `AGENTS.md` → **Current sprint**. A sprint holds many runs — stay in it until its scope is done, then `close-sprint` → `open-sprint`; a version spans as many sprints as it needs. A lone fix or maintenance pass needs no sprint.
-- **Clean git tree?** Dirty → surface it and recommend committing, gitignoring or reverting so the run starts clean.
+Skill and knowledge bundles in `~/.agents/domains/`, projected into a repo by `project-init`. Available masters: {}.

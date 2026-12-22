@@ -4,7 +4,7 @@
 - **Category:** chore
 - **Importance:** high
 - **Effort:** L
-- **Depends on:** `T-017`–`T-022`
+- **Depends on:** `T-018`, `T-019`, `T-021`, `T-022`
 
 ## Why
 
