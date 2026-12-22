@@ -88,18 +88,26 @@ Alphabetical within each section.
 | --- | --- |
 | `open-sprint` | plans the next sprint, pulls tickets onto the board with a rough workflow plan, opens the branch, then hands off by checkpoint, autopilot or threads |
 | `shape` | turns a fuzzy idea or brainstorm into concrete tickets |
-| `spec-design` | brainstorms a feature, picks its test strategy, writes the spec |
 | `ui-design` | look and feel: colors, typography, layout, styleguide, mockups |
 
 ### Build
 
 | Skill | What it does |
 | --- | --- |
-| `cowork-workflow` | builds a change together with you: plan in the chat, then step by step, each one reviewed in the diff and committed |
-| `dynamic-workflow` | takes a feature from approved spec to tested, documented code |
+| `build` | the default: questions and an approved plan up front, then the agent works freely to a fixed definition of done |
+| `cowork-workflow` | the same, but step by step, each one reviewed by you in the diff |
 | `e2e` | end-to-end tests that grow into a reusable script |
-| `minimal-workflow` | one small change or bugfix: a short interview and a plan in the chat, no spec |
 | `sprint-autopilot` | plans a sprint up front, then runs every workflow in its own process or app session and relays questions |
+
+### Legacy
+
+Fixed step-by-step pipelines for local or weaker models; they run only when you name them.
+
+| Skill | What it does |
+| --- | --- |
+| `dynamic-workflow` | takes a feature from approved spec to tested, documented code |
+| `minimal-workflow` | one small change or bugfix with a short interview |
+| `spec-design` | the spec stage of `dynamic-workflow` |
 
 ### Close and ship
 
@@ -113,8 +121,7 @@ Alphabetical within each section.
 | Skill | What it does |
 | --- | --- |
 | `checkpoint` | ends a chat with a short handout for the next one |
-| `maintain-docs` | keeps docs in line with the code |
-| `maintain-memory` | curates memory and prunes what's no longer true |
+| `maintain` | puts everything learned in its one home — docs, decisions, the skill or rule it changes, or memory |
 
 ### Only in this repo
 

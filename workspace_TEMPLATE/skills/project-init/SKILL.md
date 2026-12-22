@@ -5,7 +5,7 @@ description: "Use to onboard a new or existing project: explore, detect the doma
 
 # Project Init
 
-Onboard a repo end-to-end. Owns the **initial** doc creation (it does the deep exploration); `maintain-docs` only updates them afterwards. Small projects need light docs — the user opts in per doc (step 4). **Act only once the user approves the plan (step 6).**
+Onboard a repo end-to-end. Owns the **initial** doc creation (it does the deep exploration); `maintain` only updates them afterwards. Small projects need light docs — the user opts in per doc (step 4). **Act only once the user approves the plan (step 6).**
 
 **Already initialised, just on an older layout?** Then this is a **migration**: run steps 1–2 (and 5 where no formatter is configured), go straight to the docs migration in step 8, scaffold only what is genuinely missing.
 

@@ -15,7 +15,7 @@ artifact being authored — it describes how *other* projects are run, and it do
 Concretely, in this repo there is:
 
 - no workflow gate, no preflight, no autonomy question — no `/shape`, `/open-sprint`,
-  `/dynamic-workflow`, `spec-design`, `maintain-docs`, …
+  `/dynamic-workflow`, `build`, `maintain`, …
 - no sprint, no `agent-artifacts/`, no `docs/` tier system — `backlog/` is the one borrowed convention,
   a plain ticket index for work not being done now, with no board and no sprint above it; `docs/`
   is flat research the template's decisions rest on — read it before re-deciding what it settles

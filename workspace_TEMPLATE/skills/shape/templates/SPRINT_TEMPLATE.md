@@ -25,7 +25,7 @@
 
 | # | Tickets | Workflow | Strategy | Mode | Status |
 | --- | --- | --- | --- | --- | --- |
-| {n} | {`T-NNN`, …} | {dynamic-workflow · minimal-workflow · cowork-workflow · {bundle workflow} · manual} | {preset · e2e no/automation/agent · delegation — or —} | {auto · review — or —} | {pending — or —} |
+| {n} | {`T-NNN`, …} | {build · cowork-workflow · dynamic-workflow · minimal-workflow · {bundle workflow} · manual} | {preset · e2e no/automation/agent · delegation — or —} | {auto · review — or —} | {pending — or —} |
 
 ## Board
 

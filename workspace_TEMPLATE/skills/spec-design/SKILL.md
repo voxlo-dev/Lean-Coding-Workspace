@@ -1,6 +1,6 @@
 ---
 name: spec-design
-description: "Stage 1 of dynamic-workflow: brainstorm a feature, design its UI if any, decide its testing preset and delegation, then write the spec. The spec's decisions drive the whole pipeline, so decide deliberately here."
+description: "Stage 1 of the legacy `dynamic-workflow`, which invokes it: brainstorm a feature, decide testing preset and delegation, write the spec. Never picked on its own unless the user names it."
 ---
 
 # Spec Design

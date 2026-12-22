@@ -49,7 +49,7 @@ Then seed `agent-artifacts/release-{version}/release.md` from `templates/RELEASE
 - **Migrations** — schema or data migrations in scope → the runbook's migration test: forward on a production-like copy, then rollback where the stack supports one, then the suite against the migrated copy. Red, or no rollback and no restore path → blocking.
 - **Waivers** — an advisory with no upstream fix passes only via a dated, reasoned entry in `docs/release.md`, re-checked each release. Never for a secret finding: rotate the credential first.
 
-Anything blocking → **STOP**, report, hand the fix to `minimal-`/`dynamic-workflow`, return here.
+Anything blocking → **STOP**, report, hand the fix to `build`, return here.
 
 ## 4. Release PR
 

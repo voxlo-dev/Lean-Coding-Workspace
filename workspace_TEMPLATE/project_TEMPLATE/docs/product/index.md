@@ -11,7 +11,7 @@
       · reference/    look up — dry, complete
       · explanation/  understand — background, why
     Start flat (just this page); add a subfolder once there's content for it.
-  - WHO WRITES: `maintain-docs` when user-facing interaction changes.
+  - WHO WRITES: `maintain` when user-facing interaction changes.
 -->
 
 {one line: what this project is and who it's for}

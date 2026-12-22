@@ -5,9 +5,9 @@ description: "Use to plan and open the next sprint via the `shape` skill in spri
 
 # Open Sprint
 
-The planning half of the sprint cycle, and the thinking layer above the build workflows. One run = one **new sprint**: plan its scope, open its branch, point the project at it. Architecture *decisions* live here; the architecture *doc* is `maintain-docs`' job once things are implemented.
+The planning half of the sprint cycle, and the thinking layer above the build workflows. One run = one **new sprint**: plan its scope, open its branch, point the project at it. Architecture *decisions* live here; the architecture *doc* is `maintain`'s job once things are implemented.
 
-**Sizing a sprint:** the whole batch that ships together, under one `agent-artifacts/{sprint}/` folder and one branch, spanning many workflow runs — a handful to a few dozen tickets, 1–5 specs (1–10 packages each), 0–3 e2e runs, several minimal-workflow fixes, a few docs passes. Its length is the **user's call**: no time-boxes, no story points.
+**Sizing a sprint:** the whole batch that ships together, under one `agent-artifacts/{sprint}/` folder and one branch, spanning many workflow runs — a handful to a few dozen tickets, features and small fixes mixed. Its length is the **user's call**: no time-boxes, no story points.
 
 **Leave the product code untouched here** — this skill produces the sprint file, the branch and the living-context update, then hands off.
 
@@ -33,7 +33,7 @@ The sprint scope **is** the board — one list, nowhere else.
 - Move lines from `backlog.md` **Backlog** (a Draft first needs refining) plus whatever `shape` just cut onto the sprint board at `open`, per `~/.agents/skills/shape/references/tickets.md`.
 - **Respect `Depends on`** — pull a ticket only with its dependencies.
 - Size it against the sprint's theme rather than ambition. Anything not pulled stays in the backlog; that's the point of having one.
-- **Rough workflow plan** — the sprint file's **Pipeline**, whatever the handoff: ticket groups in run order, `Depends on` respected, one workflow each — `dynamic-workflow` (spec-worthy), `minimal-workflow` (the small stuff), `cowork-workflow` (the user builds along) or an installed bundle workflow where it fits better. Strategy, Mode and Status stay `—`.
+- **Rough workflow plan** — the sprint file's **Pipeline**, whatever the handoff: ticket groups in run order, `Depends on` respected, one workflow each — `build` by default, `cowork-workflow` (the user builds along) or an installed bundle workflow where it fits better. Strategy, Mode and Status stay `—`.
 
 Get the user's approval on plan, pulled scope **and** workflow plan before moving on.
 
@@ -45,7 +45,7 @@ Get the user's approval on plan, pulled scope **and** workflow plan before movin
 
 ## 4. Continue — ask
 
-The Pipeline rows run in order, each its workflow; `spec-design` reads the ticket as its requirements basis. Next row = the first with a ticket still `open`. Ask how:
+The Pipeline rows run in order, each its workflow, the ticket its requirement. Next row = the first with a ticket still `open`. Ask how:
 
 - **Checkpoint** (default) — invoke `checkpoint`, hand off **in a fresh chat** to the first row.
 - **Autopilot** — invoke `sprint-autopilot`; it refines the plan, settles every run up front and conducts them unattended.
@@ -54,4 +54,4 @@ The Pipeline rows run in order, each its workflow; `spec-design` reads the ticke
 ## Handoff & boundaries
 
 - Produces: the sprint file with its board (via `shape`) and workflow plan, the tickets in `backlog/`, the entries in `docs/decisions.md`, the branch, the `Current sprint` update.
-- The module docs, specs and product code belong to `maintain-docs`, `spec-design` and the build workflows; `maintain-memory` runs at the workflows' memory step.
+- The module docs and product code belong to `maintain` and the build workflows.

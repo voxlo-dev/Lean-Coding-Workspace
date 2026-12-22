@@ -32,11 +32,11 @@ The one place the sprint gets judged **as a whole**; individual runs only ever s
 
 - **Scope:** the cumulative diff against `main` (`main...<sprint-branch>`), not the last commit.
 - **How:** the repo's or harness's review command, where one exists. Nothing available → review the diff yourself, prioritised: cross-package seams and duplication first (the classic sprint-level defect per-run reviews can't see), then correctness, then the workspace code-style rules.
-- **Report, don't repair.** Findings ranked by severity, the user decides. Anything to fix leaves this skill — `minimal-workflow` for a small fix, `dynamic-workflow` if it needs a spec — then come back.
+- **Report, don't repair.** Findings ranked by severity, the user decides. Anything to fix leaves this skill — into `build` — then come back.
 
 ## 3. Check the docs
 
-Each run wrote its own docs. Over the whole sprint diff, invoke `maintain-docs` for `product/` and `design/`, and for any changed behaviour or settled decision no doc carries yet.
+Each run wrote its own docs. Over the whole sprint diff, invoke `maintain` for `product/` and `design/`, and for any changed behaviour or settled decision no doc carries yet.
 
 ## 4. Integrate
 
@@ -55,4 +55,4 @@ Only where the project publishes. Does this sprint complete a **version's** wort
 - **The sprint folder freezes here**, every board line at `done`.
 - Produces: the all-done board, the carried-over backlog lines, the docs check, the review findings (if run), the merge/PR to `main`.
 - Then → **`open-sprint`** for the next one, in a fresh chat but with no `checkpoint` — the close leaves the repo clean, and **`release`** where step 5 said yes.
-- Plans, specs, docs and product code belong to `open-sprint`, `spec-design`, `maintain-docs` and the build workflows.
+- Plans, specs, docs and product code belong to `open-sprint`, `maintain` and the build workflows.

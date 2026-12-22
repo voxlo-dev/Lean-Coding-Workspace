@@ -32,7 +32,7 @@ Delete the section for a project with none.}
 
 ## Workflow settings
 
-{Optional — this repo's pinned workflow overrides, so no run has to re-ask: default test levels (e.g. `core`, e2e off), default autonomy mode (pause-per-commit / autonomous). Delete the section if unused; the active sprint lives in **Current sprint** below.}
+{Optional — what no run should re-ask here: autonomy (run through / stop before each commit), e2e off, a fixed review rule. Delete if unused.}
 
 ## Doc map
 

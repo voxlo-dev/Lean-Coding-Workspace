@@ -1,6 +1,6 @@
 ---
 name: dynamic-workflow
-description: "Use for feature work or any change that warrants a spec. spec-design picks a testing preset (none · smoke · core · light-tdd · strict-tdd) and a delegation mode once; this pipeline then executes them in a fixed order — implement, green suite, optional e2e, docs, memory, board. From ≥3 packages it delegates work to sequential subagents to keep context clean. Simple changes (≲150 LOC) use minimal-workflow."
+description: "Legacy, for local or weaker models that need close guidance — only when the user names it or a `sprint-autopilot` pipeline row calls it, never picked by yourself: a feature from spec through packages, tests, optional e2e and docs in a fixed order."
 ---
 
 # Dynamic Workflow
@@ -15,10 +15,9 @@ description: "Use for feature work or any change that warrants a spec. spec-desi
    Whenever a package leans on a third-party library/framework/API, look up current usage via **context7** rather than trusting recall. Preset and delegation are **fixed**.
 3. **Green** — every package done → run the **full suite**, loop to green, commit the fixes; a last package already reporting the full suite green *is* the gate. The run's hard gate: an in-flight package may leave a red test, a finished run may not.
 4. **e2e** (optional) — only if the spec's e2e isn't `no` → invoke `e2e`. Under `automation`, **run the existing automation inline first**: one command, and a green run ends the stage with no subagent at all. Only what it can't settle — red, a missing script, agent steps — and under `agent` the whole case goes to the **`e2e-runner` agent** (a browser agent where the project has one), whatever the spec's delegation says: that part is self-contained and token-hungry, so it never belongs in the main thread. Red reopens **the bug alone** — fix what the report names, no new spec and no re-planned packages, re-run that flow, continue at step 5.
-5. **Docs** — invoke `maintain-docs`, inline even under `delegated`, since the handoff would restate the run.
-6. **Memory** — invoke `maintain-memory`.
-7. **Board** — set **every ticket the spec implemented** to `to test`, or finish it where the e2e step already verified it, per `~/.agents/skills/shape/references/tickets.md`. A ticket whose packages aren't all done keeps its status. Something worth doing but out of scope → capture it as a ticket in `backlog/`. Then **one commit** for docs, memory and board.
-8. **Checkpoint** — invoke `checkpoint`, then continue in a fresh chat.
+5. **Docs & memory** — invoke `maintain`, inline even under `delegated`, since the handoff would restate the run.
+6. **Board** — set **every ticket the spec implemented** to `to test`, or finish it where the e2e step already verified it, per `~/.agents/skills/shape/references/tickets.md`. A ticket whose packages aren't all done keeps its status. Something worth doing but out of scope → capture it as a ticket in `backlog/`. Then **one commit** for docs, memory and board.
+7. **Checkpoint** — invoke `checkpoint`, then continue in a fresh chat.
 
 **Weigh every dispatch right before it fires.** A subagent costs a context spin-up plus a handoff, so it pays only where the work is token-hungry, self-contained, or would flood the orchestrator's context; below that bar it runs in the main thread even under `delegated` — a per-run docs pass, a small fix after e2e, a one-file change, a package ≲50 LOC. Holds for a dispatch a nested skill triggers (`e2e`) too.
 

@@ -1,6 +1,6 @@
 ---
 name: minimal-workflow
-description: "Use for a single, small, well-scoped change above ~20 LOC (below it, no workflow) — a minor feature or a bugfix that needs no spec: a short interview and a plan in the chat, then ship."
+description: "Legacy, for local or weaker models that need close guidance — only when the user names it or a `sprint-autopilot` pipeline row calls it, never picked by yourself: one small, well-scoped change with a short interview and a plan in the chat."
 ---
 
 # Minimal Workflow

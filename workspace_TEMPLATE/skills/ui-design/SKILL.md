@@ -5,7 +5,7 @@ description: "Use when designing the look and feel of a UI — colors, themes, t
 
 # UI Design
 
-Design a UI's look and feel, capture it as a durable **design system** (the styleguide) and per-area **mockups** each feature extends. Invoked from `shape` (styleguide only, new UI project), `spec-design` (one feature's changes to the mockups) or `sprint-autopilot` (every UI ticket of a sprint in one pass). This skill is for designing; a one-off styling tweak is just done.
+Design a UI's look and feel, capture it as a durable **design system** (the styleguide) and per-area **mockups** each feature extends. Invoked from `shape` (styleguide only, new UI project), a build workflow (one feature's changes to the mockups) or `sprint-autopilot` (every UI ticket of a sprint in one pass). This skill is for designing; a one-off styling tweak is just done.
 
 > **UX first — even for a small feature.** Each time, before wiring anything in: does this hurt the UX, should the layout or grouping be reworked, is every element unambiguous and placed by its relevance, can something be simplified? Prefer the layout change that keeps the experience clean over the minimal one.
 
@@ -44,5 +44,5 @@ Once step 2's option screens have settled a direction, change the durable mockup
 ## 4. Persist & integrate
 
 - **Styleguide** — `docs/design/Styleguide.html` is the durable, project-wide system; seed it from `templates/styleguide.html` the first time, then edit in place. Built-in light/dark toggle — fill the dark tokens or drop them. Every feature designs against it.
-- **Mockups** — `docs/design/mockups/`, the current UI per area: the implement packages build against them, the styleguide holds no concrete layouts. Durable docs both — this skill designs into them, `maintain-docs` reconciles them with the shipped UI.
+- **Mockups** — `docs/design/mockups/`, the current UI per area: the implement packages build against them, the styleguide holds no concrete layouts. Durable docs both — this skill designs into them, `maintain` reconciles them with the shipped UI.
 - **Pause for user review**, then **commit** the styleguide and any mockups.

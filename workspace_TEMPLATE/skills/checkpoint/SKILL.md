@@ -18,7 +18,7 @@ At a phase boundary a context reset is cheap — the next phase reads other file
 - **Chat summary** — a few terse lines condensing the exchange with the user wherever it carried feature substance no file states: scope calls, answers to questions asked, a preference dropped in passing. Never filter by "the next chat can just ask" — making the user answer twice is the drift this stops.
 - **Chat-only residue** — why the run deviated from its spec, dead ends not worth retrying, open questions.
 
-**Out: anything a surviving file already says** — board, tickets, spec, docs, commit messages. Link the path, never paraphrase. A fact with a durable home goes there first (decision → `docs/decisions.md`, learning → `maintain-memory`, later work → a ticket) and is not repeated here.
+**Out: anything a surviving file already says** — board, tickets, spec, docs, commit messages. Link the path, never paraphrase. A fact with a durable home goes there first (decision → `docs/decisions.md`, learning → `maintain`, later work → a ticket) and is not repeated here.
 
 Applied honestly the last block is often empty, the summary rarely. Nothing left at all → write nothing and say so; a handout restating files is pure cost.
 

@@ -4,7 +4,7 @@
 - **Category:** feature
 - **Importance:** medium
 - **Effort:** M
-- **Depends on:** `T-016`, `T-018` · `T-011` for unattended runs
+- **Depends on:** `T-018` · `T-011` for unattended runs
 
 ## Why
 
