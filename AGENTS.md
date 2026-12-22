@@ -16,7 +16,7 @@ Concretely, in this repo there is:
 
 - no workflow gate, no preflight, no autonomy question — no `/shape`, `/open-sprint`,
   `/dynamic-workflow`, `spec-design`, `maintain-docs`, …
-- no sprint, no `artefacts/`, no `docs/` tier system — `backlog/` is the one borrowed convention,
+- no sprint, no `agent-artifacts/`, no `docs/` tier system — `backlog/` is the one borrowed convention,
   a plain ticket index for work not being done now, with no board and no sprint above it; `docs/`
   is flat research the template's decisions rest on — read it before re-deciding what it settles
 - no `project-init` run, no domain, no scaffolded instruction file — the root `AGENTS.md`

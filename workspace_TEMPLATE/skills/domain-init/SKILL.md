@@ -21,7 +21,7 @@ Turn a recipe into a self-contained **master domain bundle** at `~/.agents/domai
 Research, then write the recipe:
 
 - **Websearch** the domain's official docs and its unit + UI/integration test frameworks.
-- **Research how the stack ships** — where the version lives, the dependency-audit command, the build command, and the store/registry rules including its track order. **Seed only**: `project-init` fills `docs/release.md` and `docs/dev.md` from it once, and the project owns it afterwards. A domain that builds nothing skips this.
+- **Research how the stack ships** — where the version lives, the dependency-audit command, the build command, and the store/registry rules including its track order. **Seed only**: `project-init` fills `docs/release.md` and `docs/overview.md` → **Dev** from it once, and the project owns it afterwards. A domain that builds nothing skips this.
 - **Mine three sources for reusable capability** — record every hit with its kind (step 3 vendors them all **into the master**):
   - **Language server** — find a target-supported LSP source. Record its exact command, file mapping and installation command; `project-init` installs the binary.
   - **`fullstack-dev-skills`** (https://github.com/Jeffallan/claude-skills) — the few skills fitting the domain's stack (e.g. `csharp-developer`, `typescript-pro`, `python-pro`, `kotlin-specialist`, `game-developer`). Curate hard: what the domain genuinely needs, rather than the bundle.

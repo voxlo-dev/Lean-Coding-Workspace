@@ -4,7 +4,7 @@
 - **Category:** feature
 - **Importance:** medium
 - **Effort:** L
-- **Depends on:** `T-015`, `T-018`
+- **Depends on:** `T-018`
 
 ## Why
 
@@ -25,7 +25,7 @@ web and the phone, shareable with others.
 
 - `files` keeps `T-NNN`: GitHub assigns `#N` itself, shared between Issues and PRs, so a local `#12` in a
   commit would link to the wrong thing.
-- Only the one place describing ticket operations (`T-015`) gains the backend; reached through `gh`.
+- Only `skills/shape/references/tickets.md` gains the backend; reached through `gh`.
 
 ## Open questions
 

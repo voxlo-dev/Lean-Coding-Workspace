@@ -1,7 +1,7 @@
 # E2E Report — {feature}
 
 Result of validating `e2e_{feature}.md`. Written by `e2e` to
-`artefacts/{sprint}/e2e-report_{feature}.md`, frozen by `close-sprint`. Stands on its own:
+`agent-artifacts/{sprint}/e2e-report_{feature}.md`, frozen by `close-sprint`. Stands on its own:
 `.temp/e2e/` paths may be referenced, never relied on.
 
 ## Run

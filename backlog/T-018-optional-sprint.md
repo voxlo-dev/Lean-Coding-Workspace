@@ -4,7 +4,7 @@
 - **Category:** refactor
 - **Importance:** high
 - **Effort:** L
-- **Depends on:** `T-014`, `T-015`
+- **Depends on:** none
 
 ## Why
 
@@ -13,6 +13,6 @@ The sprint cycle plans in more detail than it pays for and is mandatory for feat
 ## What
 
 - One `sprint` skill replaces `open-sprint` and `close-sprint`. Open: goal, tickets, branch. Close: suite
-  green, open tickets back to the backlog, merge. No pipeline table, no Behaviour context, no batched docs.
+  green, open tickets back to the backlog, merge. No pipeline table.
 - Tickets join or leave a running sprint at any time. No sprint → work lands in the ad-hoc folder.
 - `shape` drops its sprint-file mode down to that frame; `release` composes from sprint boards and `done.md`.

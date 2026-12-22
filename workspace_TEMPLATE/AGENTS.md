@@ -22,13 +22,13 @@ Assume the user is capable but terse — they type slower than you read.
 
 **Tool calls:** the OS's most capable shell (PowerShell on Windows, bash elsewhere), another if it fails. A call likely to run **over ~2 min** (build, suite, install) → a terminal shared with the user, progress visible (a progress flag, streamed output), never a silent background job. A **large file** goes through the file tools (`Write`/`Edit`), never a heredoc or redirect — quoting and encoding mangle it.
 
-**Version control:** compact commits `<type>: <subject & scope>` in very few words · types `feat` `fix` `docs` `refactor` `test` `chore` · **commit sparingly**, one per finished unit of work — a ticked ticket or board flip is never a commit of its own, it rides with the next · one branch per sprint, `<sprint-slug>`, no folders · **merge straight to `main`** at sprint close, no PR or review round unless asked.
+**Version control:** compact commits `<type>: <subject & scope>` in very few words · types `feat` `fix` `docs` `refactor` `test` `chore` · **commit sparingly**, one per finished unit of work — a ticked ticket or board flip is never a commit of its own, it rides with the next · one branch per sprint, named like it (`{YY-MM}-{slug}`), no folders · **merge straight to `main`** at sprint close, no PR or review round unless asked.
 
 **Code style:**
 
-- **Comments sit one level above the code** — one per function, evenly across a file: what it is for and why it exists, as terse as that allows; a small insert gets none of its own; never a line-by-line walk-through, usage examples or sample values. Over ~5 lines → `docs/` (usually `dev.md`), plus a one-line pointer. **Code you change brings its comments along** in the same edit — no maintenance step sweeps for comment drift.
+- **Comments sit one level above the code** — one per function, evenly across a file: what it is for and why it exists, as terse as that allows; a small insert gets none of its own; never a line-by-line walk-through, usage examples or sample values. Over ~5 lines → the module doc, plus a one-line pointer. **Code you change brings its comments along** in the same edit — no maintenance step sweeps for comment drift.
 - **Write only what gets read again** — before any comment, doc section or artifact note: will anyone read it · is it relevant beyond the user · will it still be true in a month. Any "no" → the chat, not a file.
-- **Present state only** — docs and comments describe what *is*: no "no longer", "used to", removal notes or record of what was tried. Exceptions: `docs/decisions.md` (`superseded by`) and `artefacts/`.
+- **Present state only** — docs and comments describe what *is*: no "no longer", "used to", removal notes or record of what was tried. Exceptions: `docs/decisions.md` (`superseded by`) and `agent-artifacts/`.
 - **Abstraction over minimal-diff** — a feature resembling existing code gets **one shared abstraction representing both**, refactored into that shape rather than bolted on beside it. YAGNI: abstract over *real* duplication only.
 - **UX first on any UI change, however small** — rework layout or grouping where it serves the experience, keep every element unambiguous and placed by relevance; accept UI churn over the path of least effort (`ui-design` owns the detail).
 
@@ -56,13 +56,13 @@ Available masters: {}. Create one with the `domain-init` skill.
 
 ## Memory
 
-Native Markdown, curated and pruned by `maintain-memory`. Three scopes, narrowest first: **project** `{home}/projects/<repo>/memory/` (only where the harness stores one) · **domain** `~/.agents/domains/{x}/DOMAIN-MEMORY.md`, the master, never a projected copy · **global** `~/.agents/memory/MEMORY.md`. A harness is **pointed** at the one file, never given a copy; where it can't be, the file is **readable but not loaded** — open it before relying on memory, and say it wasn't in context rather than that there was none. Machine-bound facts → memory; generally true engineering knowledge → `docs/dev.md`. Never both.
+Native Markdown, curated and pruned by `maintain-memory`. Three scopes, narrowest first: **project** `{home}/projects/<repo>/memory/` (only where the harness stores one) · **domain** `~/.agents/domains/{x}/DOMAIN-MEMORY.md`, the master, never a projected copy · **global** `~/.agents/memory/MEMORY.md`. A harness is **pointed** at the one file, never given a copy; where it can't be, the file is **readable but not loaded** — open it before relying on memory, and say it wasn't in context rather than that there was none. Machine-bound facts → memory; generally true engineering knowledge → `docs/`. Never both.
 
 ## Work items & decisions
 
-Every unit of work is a **ticket** `backlog/T-NNN-{slug}.md` (from `shape`'s `templates/TICKET_TEMPLATE.md`; capturing one needs no `shape` run). The file never moves; it is indexed on exactly one board — `backlog/backlog.md` (**Draft** · **Backlog**, carrying the next free `T-NNN`) until pulled, then `artefacts/{sprint}/sprint.md` with a status token **open · active · to test · done**; `close-sprint` dissolves the done ones. **A fix done on the spot needs no ticket.** `artefacts/{sprint}/` stays correctable until `close-sprint` freezes it — correcting, never annotating.
+Every unit of work is a **ticket** in `backlog/`; creating, moving and finishing one follows `~/.agents/skills/shape/references/tickets.md`. **A fix done on the spot needs no ticket.** A **settled decision** goes into `docs/decisions.md` with its reasoning the moment it is settled; an open one is a `decision` ticket.
 
-A **settled decision** is written in one move: its reasoning as a section in `artefacts/{sprint}/sprint-decisions.md`, one line in `docs/decisions.md`. An open one is a `decision` ticket.
+Run artifacts go to `agent-artifacts/{sprint}/`: `{YY-MM}-{slug}` as set under the project `AGENTS.md` → **Current sprint**, or `{YY-MM}-adhoc` while that is `none`. Neither folder is ever renamed; a sprint's freezes at its close.
 
 ## Workflows (skills — invoke, don't read files)
 
@@ -90,5 +90,5 @@ Invoke one when the user names it; the user can also run it as `/name` where sup
 **Preflight — before starting any workflow:**
 
 - **Project initialised?** No `AGENTS.md` / template docs → recommend `project-init` first.
-- **Which sprint?** `AGENTS.md` → **Current sprint**; run artifacts land in `artefacts/{sprint}/`. A sprint holds many runs — stay in it until its scope is done, then `close-sprint` → `open-sprint`; a version spans as many sprints as it needs. A lone fix or maintenance pass needs no sprint.
+- **Which sprint?** `AGENTS.md` → **Current sprint**. A sprint holds many runs — stay in it until its scope is done, then `close-sprint` → `open-sprint`; a version spans as many sprints as it needs. A lone fix or maintenance pass needs no sprint.
 - **Clean git tree?** Dirty → surface it and recommend committing, gitignoring or reverting so the run starts clean.

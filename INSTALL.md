@@ -26,7 +26,7 @@ The workspace **takes the place of** a harness's global setup rather than sittin
 installing it never destroys that setup (see below). It is not compatible with another workspace framework (a hand-grown global `CLAUDE.md` / `AGENTS.md` rule set,
 a workflow plugin with session hooks such as superpowers, BMAD or spec-kit installed whole) nor with
 a project doc layout of its own: `project-init` migrates a project's docs into this workspace's
-`docs/` · `backlog/` · `artefacts/` split, with your OK, and there is no way back but git.
+`docs/` · `backlog/` · `agent-artifacts/` split, with your OK, and there is no way back but git.
 
 Nothing is overwritten silently: the sync lists every file it did not write, offers a dated backup
 before its first write, and asks per file — keep, merge, or replace.

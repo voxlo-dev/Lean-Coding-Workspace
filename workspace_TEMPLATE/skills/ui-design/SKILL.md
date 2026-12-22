@@ -44,5 +44,5 @@ Once step 2's option screens have settled a direction, change the durable mockup
 ## 4. Persist & integrate
 
 - **Styleguide** — `docs/design/Styleguide.html` is the durable, project-wide system; seed it from `templates/styleguide.html` the first time, then edit in place. Built-in light/dark toggle — fill the dark tokens or drop them. Every feature designs against it.
-- **Mockups** — `docs/design/mockups/`, the current UI per area: the implement packages build against them, the styleguide holds no concrete layouts. Durable docs both — this skill designs into them, `maintain-docs` reconciles them with the shipped UI at sprint close.
+- **Mockups** — `docs/design/mockups/`, the current UI per area: the implement packages build against them, the styleguide holds no concrete layouts. Durable docs both — this skill designs into them, `maintain-docs` reconciles them with the shipped UI.
 - **Pause for user review**, then **commit** the styleguide and any mockups.

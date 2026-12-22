@@ -2,18 +2,18 @@
 
 <!-- CONTRACT (binding — delete this comment once the release is filled):
   - Template: `~/.agents/skills/release/templates/RELEASE_TEMPLATE.md`.
-  - Lives at `artefacts/release-{version}/release.md`. Ephemeral tier: live for the run,
+  - Lives at `agent-artifacts/release-{version}/release.md`. Ephemeral tier: live for the run,
     frozen the moment the release lands or fails.
   - THE STATE TABLE IS THE RESUME CONTRACT. Tick a step only once its effect is real, and
     re-read the table before every step — a repeated push, tag or submission cannot be undone.
   - The changelog below is the ONLY changelog: PR body and GitHub release, never a repo doc.
-    The sprint archives plus the tag are the repo's record.
+    The ticket records plus the tag are the repo's record.
   - Writer: `release`. Nothing else edits this file.
 -->
 
 - **Version:** {x.y.z} {· versionCode NNN, where the ecosystem carries one}
 - **Previous tag:** {v{x.y.z} — or `none`, first release}
-- **Sprints in scope:** {slug, slug, …}
+- **Work in scope:** {sprint, sprint, … · ad-hoc months}
 - **Targets:** {CI pipeline | GitHub release | domain store — one or more}
 
 ## State
@@ -32,8 +32,7 @@
 
 ## Changelog
 
-{Keep a Changelog groups, composed from the sprint boards, their `sprint-decisions.md` and the
-`spec_*` behaviour deltas. The user's view of each change, not a git-log dump. Drop any empty group.}
+{Keep a Changelog groups, composed from the sprint boards and `done.md`. The user's view of each change, not a git-log dump. Drop any empty group.}
 
 ### Added
 ### Changed

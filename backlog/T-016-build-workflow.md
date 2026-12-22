@@ -4,7 +4,7 @@
 - **Category:** feature
 - **Importance:** high
 - **Effort:** L
-- **Depends on:** `T-014`, `T-015`, `T-020`
+- **Depends on:** `T-020`
 
 ## Why
 
