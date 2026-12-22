@@ -7,7 +7,7 @@ description: "Use when designing the look and feel of a UI — colors, themes, t
 
 Design a UI's look and feel, capture it as a durable **design system** (the styleguide) and per-area **mockups** each feature extends. Invoked from `shape` (styleguide only, new UI project), a build workflow (one feature's changes to the mockups) or `sprint-autopilot` (every UI ticket of a sprint in one pass). This skill is for designing; a one-off styling tweak is just done.
 
-> **UX first — even for a small feature.** Each time, before wiring anything in: does this hurt the UX, should the layout or grouping be reworked, is every element unambiguous and placed by its relevance, can something be simplified? Prefer the layout change that keeps the experience clean over the minimal one.
+> **UX first — even for a small feature.** Each time, before wiring anything in: does this hurt the UX, should the layout or grouping be reworked, is every element unambiguous and placed by its relevance, can something be simplified? Prefer the layout change that keeps the experience clean over the minimal one. The project's own UX rules stand in `AGENTS.md` → **Code style**.
 
 **Design only as precisely as the stage needs.** At project/design level settle the styleguide foundations — brand & tone of voice, palette, type, spacing, theming (light/dark), components split into **atoms** (buttons, inputs, chips) and composed **patterns** (cards, list rows, form fields) — then stop. Concrete screens come later, per feature.
 

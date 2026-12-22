@@ -28,7 +28,7 @@ Delete the section for a project with none.}
 
 ### Code style
 
-**Profile:** {Lean · Structured · Performance — what wins when principles collide; exceptions per area}
+**Profile:** {Lean · Structured · Performance — what wins when principles collide; exceptions per area} {· UX, with a UI}
 
 {its rules, adapted to the stack}
 

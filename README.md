@@ -91,7 +91,7 @@ Alphabetical within each section.
 
 | Skill | What it does |
 | --- | --- |
-| `adversarial-review` | a fresh agent attacks a change, the author fixes or refutes, at most three rounds |
+| `adversarial-review` | a fresh agent attacks a change for bugs, UX breaks and code-style violations, the author fixes or refutes, at most three rounds |
 | `build` | the default: questions and an approved plan up front, then the agent works freely to a fixed definition of done |
 | `cowork-workflow` | the same, but step by step, each one reviewed by you in the diff |
 | `e2e` | end-to-end tests that grow into a reusable script |
